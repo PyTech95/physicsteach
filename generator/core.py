@@ -2,7 +2,7 @@
 import os, re, json, html, hashlib, datetime
 from urllib.parse import quote
 
-from config import SITE, NOINDEX_TIERS
+from config import SITE, TEXT, NOINDEX_TIERS
 from data_courses import BOARDS, FIGS, STEPS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +22,14 @@ WA = "https://wa.me/%s?text=%s" % (SITE["whatsapp"], quote("Hello SR Sir, I woul
 DEMO = SITE["demo_label"]
 ORG_ID = SITE["base"] + "/#org"
 PERSON_ID = SITE["base"] + "/#sr-sir"
+TOKENS = dict(brand=SITE["brand"], teacher=T, teacher_full=TF, alma=ALMA, grad_year=GY, since=SINCE,
+              years=SITE["years"], students=SITE["students"], phone=PHONE, city=SITE["base_city"])
+_TOKEN = re.compile(r"\{([a-z_]+)\}")
+
+
+def tx(key):
+    """Editable wording from config.TEXT, with {teacher}-style tokens filled in."""
+    return _TOKEN.sub(lambda m: str(TOKENS.get(m.group(1), m.group(0))), TEXT[key])
 
 
 # ------------------------------------------------------------------ small helpers
@@ -286,7 +294,15 @@ COURSE_OPTIONS = ["Class 9", "Class 10", "Class 11", "Class 12", "IIT-JEE", "NEE
 
 def demo_box(area="", course="", heading=None, sub=None):
     heading = heading or DEMO
-    sub = sub or "See how %s teaches before you decide. Send your details on WhatsApp to fix a time, or call." % T
+    sub = sub or tx("demo_sub")
+    api = SITE.get("lead_api", "")
+    if api:
+        trap = ('<div class="hp" aria-hidden="true"><label for="f-web">Leave this box empty</label>'
+                '<input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>')
+        fine = ("Your details are sent to %s's team so they can call you back, and the button opens WhatsApp with "
+                "them filled in." % T)
+    else:
+        trap, fine = "", "The button opens WhatsApp with these details filled in. Nothing is stored on this website."
     opts = list(COURSE_OPTIONS)
     if course and course not in opts:
         opts.insert(0, course)
@@ -295,21 +311,21 @@ def demo_box(area="", course="", heading=None, sub=None):
         options = '<option value="" selected>Choose one</option>' + options
     return sec(
         '<div class="book"><div class="book__main"><h2>%s</h2><p>%s</p>'
-        '<form class="lead" id="demo-form" data-wa="%s" data-phone="%s" novalidate>'
+        '<form class="lead" id="demo-form" data-wa="%s" data-phone="%s"%s novalidate>%s'
         '<div><label for="f-name">Student or parent name</label><input id="f-name" name="name" autocomplete="name" required></div>'
         '<div><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>'
         '<div><label for="f-course">Class or course</label><select id="f-course" name="course">%s</select></div>'
         '<div><label for="f-area">Area and city</label><input id="f-area" name="area" value="%s" autocomplete="address-level2"></div>'
         '<div class="full btns"><button class="btn btn--go" type="submit">Send on WhatsApp</button>'
         '<a class="btn btn--line" href="%s">%sCall %s</a></div>'
-        '<p class="full fine">The button opens WhatsApp with these details filled in. Nothing is stored on this website.</p>'
+        '<p class="full fine">%s</p>'
         '<p class="full form-msg" id="demo-msg" role="status" aria-live="polite"></p></form></div>'
         '<aside class="book__side"><img src="%s" alt="" width="88" height="88" loading="lazy">'
         '<h3>What happens in a demo class</h3><ol><li>You join from home on a phone or laptop.</li>'
         '<li>%s teaches one topic at the student\'s level.</li><li>The student asks doubts.</li>'
         '<li>You decide afterwards.</li></ol></aside></div>'
-        % (esc(heading), esc(sub), SITE["whatsapp"], esc(PHONE), options, esc(area), TEL, ICON_PHONE, esc(PHONE),
-           asset("img/avatar-student.svg"), esc(T)),
+        % (esc(heading), esc(sub), SITE["whatsapp"], esc(PHONE), ' data-api="%s"' % esc(api) if api else "", trap,
+           options, esc(area), TEL, ICON_PHONE, esc(PHONE), esc(fine), asset("img/avatar-student.svg"), esc(T)),
         sid="book")
 
 
@@ -330,7 +346,7 @@ FOOT_MORE = [("Online classes", "/online-physics-classes/"), ("Chapter notes", "
 def footer_html():
     def col(title, items):
         return "<div><h2>%s</h2><ul>%s</ul></div>" % (
-            title, "".join('<li><a href="%s">%s</a></li>' % (u(p), esc(n)) for n, p in items))
+            title, "".join('<li><a href="%s">%s</a></li>' % (u(p), esc(n)) for n, p in items if p in PAGES))
     return ('<footer class="foot"><div class="wrap"><div class="foot__grid">'
             '<div class="foot__brand"><b>%s</b><p>Live online physics classes with %s (%s), %s.</p>'
             '<p><a href="%s">%s</a><br><a href="mailto:%s">%s</a></p>'
@@ -379,7 +395,7 @@ def layout(p, main, schema):
             "%(extra)s"
             '<script type="application/ld+json">%(graph)s</script>\n</head>\n<body>\n'
             '<a class="skip" href="#main">Skip to content</a>\n'
-            '<div class="topbar"><div class="wrap"><span>Live online physics classes across India, by an %(alma)s graduate</span>'
+            '<div class="topbar"><div class="wrap"><span>%(topbar)s</span>'
             '<span class="topbar__r"><a href="%(tel)s">%(phone)s</a><a href="%(yt)s" rel="noopener">YouTube channel</a></span></div></div>\n'
             '<header class="hdr"><div class="wrap hdr__in">'
             '<a class="logo" href="%(home)s" aria-label="%(brand)s home">%(logo)s<span><b>%(brand)s</b><span>with %(t)s</span></span></a>'
@@ -396,5 +412,5 @@ def layout(p, main, schema):
         ico=asset("img/favicon.svg"), touch=asset("img/apple-touch-icon.png"), extra=extra, graph=graph,
         home=u("/"), book="#book" if 'id="book"' in main else u("/contact/") + "#book", logo=LOGO, t=esc(T), nav=nav_items, demo=esc(DEMO),
         main=main.replace("<!--crumbs-->", crumbs_html(p["crumbs"], p.get("here", "")), 1), footer=footer_html(),
-        alma=esc(ALMA), since=SINCE, phone=esc(PHONE), yt=SITE["youtube"],
+        alma=esc(ALMA), since=SINCE, phone=esc(PHONE), yt=SITE["youtube"], topbar=esc(tx("topbar")),
         tel=TEL, wa=WA, iphone=ICON_PHONE, ichat=ICON_CHAT, js=asset("js/app.js"))

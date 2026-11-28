@@ -587,3 +587,6 @@ MORE_FAQS = {
     "board-exam-physics": [("How important are derivations in the board paper?",
                             "Very. Long-answer questions usually pair a derivation with a numerical, so knowing the full list protects a large share of the marks.")],
 }
+
+from overrides import apply_courses   # noqa: E402
+apply_courses(COURSES, COURSE_ORDER, GENERAL_FAQS, BOARDS)

@@ -10,8 +10,8 @@
     "locality": 446,
     "locality-course": 2792
   },
-  "avg_kb": 20.4,
-  "total_mb": 69.1,
+  "avg_kb": 20.6,
+  "total_mb": 69.8,
   "sitemaps": [
     [
       "sitemap-main.xml",
@@ -76,5 +76,5 @@
   ],
   "duplicate_titles": 0,
   "duplicate_descriptions": 0,
-  "seconds": 4.4
+  "seconds": 2.9
 }

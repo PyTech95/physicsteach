@@ -1,0 +1,34 @@
+# Render blueprint for the PhysicsTeach backend: one web service and one PostgreSQL database.
+# Nothing is created by this file on its own. To use it: Render dashboard > New > Blueprint > pick this repository.
+#
+# Free plan, as stated on https://render.com/docs/free
+#   - the web service sleeps after 15 minutes without visitors and takes about a minute to wake;
+#     while it sleeps, /robots.txt answers "disallow all". Fine for a demo, not for the live site Google will crawl.
+#   - a free database is deleted 30 days after it is created (14 more days to upgrade it).
+# Move both to a paid plan before real leads and real search traffic depend on them.
+
+databases:
+  - name: physicsteach-db
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: physicsteach
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        fromDatabase:
+          name: physicsteach-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SETUP_CODE          # the one-time code for creating the admin account: /admin/setup?code=<this value>
+        generateValue: true

@@ -427,3 +427,11 @@ CITIES = [
 ]
 
 FOCUS_ORDER = ["bangalore", "pune", "mumbai", "delhi"]
+
+# State exams by slug, so a city added from the admin panel can pick one.
+EXAMS = {}
+for _c in CITIES:
+    EXAMS.setdefault(_c["cet"]["slug"], _c["cet"])
+
+from overrides import apply_cities   # noqa: E402
+apply_cities(CITIES, FOCUS_ORDER, EXAMS)

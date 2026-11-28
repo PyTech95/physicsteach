@@ -52,7 +52,8 @@ def preview_set():
         s.add(pages.area_path(c, first))
         if c["focus"]:
             for cs in ("iit-jee-physics", "neet-physics", "state-cet"):
-                s.add(pages.cc_path(c, cs))
+                if cs in CITY_LEVEL_COURSES:
+                    s.add(pages.cc_path(c, cs))
             for a in [z["areas"][0] for z in c["zones"][1:3]]:
                 s.add(pages.area_path(c, a))
             for cs in pages.area_courses(c):
@@ -126,6 +127,8 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--preview", action="store_true", help="sample of ~200 pages with relative links")
     ap.add_argument("--local", action="store_true", help="full site with relative links (opens from disk)")
+    ap.add_argument("--report", default="", help="write the build report to this file and leave the project folder untouched "
+                                                 "(used by the admin panel when it rebuilds the site)")
     args = ap.parse_args()
     out = args.out or os.path.join(ROOT, "preview" if args.preview else ("site-local" if args.local else "site"))
     t0 = time.time()
@@ -167,10 +170,11 @@ def main():
                    ("Cities", "/physics-teacher-near-me/"), ("Contact", "/contact/")]))
         write(out, "404.html", layout(p404, body, []))
         maps = write_sitemaps(out)
-        write(out, "robots.txt", "User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: %s/sitemap.xml\n" % SITE["base"])
+        write(out, "robots.txt", "User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n" % SITE["base"])
         write(out, "panel/index.html", panel.render(inventory, CITY_NAMES, "", "Open any page from its title."))
-        write(ROOT, "pages-panel.html", panel.render(
-            inventory, CITY_NAMES, SITE["base"], "Links open on %s once the site is live." % SITE["base"].split("//")[1]))
+        if not args.report:
+            write(ROOT, "pages-panel.html", panel.render(
+                inventory, CITY_NAMES, SITE["base"], "Links open on %s once the site is live." % SITE["base"].split("//")[1]))
         write(out, ".htaccess", HTACCESS.replace("__HOST__", SITE["base"].split("//")[1]))
 
     dup_t = {k: v for k, v in titles.items() if len(v) > 1}
@@ -178,7 +182,10 @@ def main():
     report = dict(built=TODAY, pages=len(sizes), by_tier=tiers, avg_kb=round(sum(sizes) / len(sizes) / 1024, 1),
                   total_mb=round(sum(sizes) / 1024 / 1024, 1), sitemaps=maps,
                   duplicate_titles=len(dup_t), duplicate_descriptions=len(dup_d), seconds=round(time.time() - t0, 1))
-    if not CTX["preview"]:
+    if args.report:
+        with open(args.report, "w") as f:
+            json.dump(report, f, indent=2)
+    elif not CTX["preview"]:
         with open(os.path.join(ROOT, "build-report.json"), "w") as f:
             json.dump(report, f, indent=2)
     print(json.dumps(report, indent=2))

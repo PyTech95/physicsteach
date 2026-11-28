@@ -1,14 +1,87 @@
 # PhysicsTeach — website for SR Sir (S. Ranjan)
 
-Static website for **physicsteach.com**: 3,470 pages, no database, no CMS. Every page is a real HTML file in its own
-folder; nothing is generated in the browser, so Google reads the full content of each page directly. It runs on any hosting, including GoDaddy cPanel.
+Website for **physicsteach.com**: 3,470 pages. Every page is a real HTML file in its own folder; nothing is generated
+in the browser, so Google reads the full content of each page directly.
+
+There are two parts, and the first works without the second:
 
 ```
-site/            <- the finished website. Upload the CONTENTS of this folder.
+site/            <- FRONTEND: the finished website. Runs on any hosting, including GoDaddy cPanel.
+generator/       <- the source that builds site/ (Python 3, nothing to install)
+backend/         <- BACKEND: saves demo requests (leads) and runs the admin panel at /admin/
+render.yaml      <- settings for running the backend on Render
 pages-panel.html <- searchable list of every page (also at /panel/ on the live site, hidden from Google)
-generator/       <- the source that builds it (Python 3, nothing to install)
 build-report.json
 ```
+
+## Backend and admin panel
+
+The backend is a small Python app (Flask). It serves the website, saves every demo-form request, and gives the
+owner an admin panel:
+
+| In the admin panel | What it does |
+|---|---|
+| Leads | Every demo request: name, phone, class, area, the page it came from. Search, mark status, add a note, download as CSV. |
+| Contact details | Phone, WhatsApp, email, address, demo button text, the numbers on the home page, Search Console and Analytics codes. |
+| Cities and areas | Switch a city on or off, edit its text, add or remove areas and zones, add a new city. |
+| Courses | Show or hide a course, edit its text and FAQs, choose which courses get a page per city and per area, add a course. |
+| Page text | Home page heading and Google title/description, the fees answer, the questions and answers. |
+| Publish | Rebuilds all pages with the saved changes. A change that would break the site is refused and the live site stays as it was. |
+
+### Run it on your own computer
+
+```
+pip install -r backend/requirements.txt
+python backend/app.py
+```
+
+Open http://localhost:8000/ for the website and http://localhost:8000/admin/ for the panel. Leads and changes are
+kept in `backend/data/physicsteach.db` (a SQLite file, not committed to git).
+
+### The admin ID and password
+
+No password is stored in this repository. The first time the app runs it prints one line in its log:
+
+```
+No admin yet. Create one at  /admin/setup?code=...
+```
+
+Open that address, choose the admin ID and password, and the setup page closes for good. The password is stored
+only as a salted hash. Change it later under Password in the panel. If it is forgotten, set the environment variable
+`RESET_ADMIN=yes`, restart the app once, use the new setup link from the log, then remove the variable.
+
+### Put it on Render
+
+1. Render dashboard > **New > Blueprint** > choose this repository. `render.yaml` creates the web service and the database.
+2. When it is live, open the service's **Environment** tab, copy the value of `SETUP_CODE`, and open
+   `https://<your-service>.onrender.com/admin/setup?code=<that value>` to create the admin account.
+3. To use the real domain, add `physicsteach.com` under the service's **Settings > Custom Domains** and point the
+   domain's DNS at Render as it instructs.
+
+Read the notes at the top of `render.yaml` first: on the free plan the service sleeps when idle and the free database
+is deleted after 30 days, so use paid plans before real leads and search traffic depend on it. While the site is on a
+test address such as `*.onrender.com`, the backend tells search engines not to index it, so the test copy never
+competes with physicsteach.com.
+
+| Environment variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string. Without it a local SQLite file is used. |
+| `SECRET_KEY` | Signs the admin sign-in cookie. If missing, one is created and kept in the database. |
+| `SETUP_CODE` | One-time code for creating the admin account. If missing, one is created and printed in the log. |
+| `RESET_ADMIN` | Set to `yes` for one restart to remove the admin account. |
+| `LEAD_API_URL`, `LEAD_ORIGINS` | Only if the HTML is hosted on a different address from the backend: the full address of `/api/lead`, and the site addresses allowed to post to it. |
+
+Run it with **one** worker (`--workers 1 --threads 8`, as in `render.yaml`): the freshly built site lives in that process.
+
+### How the two parts fit
+
+- The admin panel never edits HTML. It saves changes in the database and hands them to `generator/build.py`
+  (see `generator/overrides.py`), which rebuilds the whole site into a new folder. Only a build that passes goes live.
+- After a restart the app rebuilds the last *published* changes, so an unfinished edit never appears by accident.
+- `site/` in this repository is the site with no admin changes. It is what the backend serves until something is published,
+  and it can still be uploaded as plain files to any hosting.
+- Hosting the plain files **without** the backend (for example GoDaddy cPanel): set `"lead_api": ""` in
+  `generator/config.py` and rebuild. The demo form then only opens WhatsApp and nothing is stored.
 
 ## Put it live (GoDaddy cPanel)
 
@@ -57,6 +130,9 @@ python3 generator/build.py      # rebuilds ./site in a few seconds
 python3 generator/check.py      # broken links, duplicate titles, sitemap coverage, page similarity
 cd site && python3 -m http.server 8000     # then open http://localhost:8000 to look at it
 ```
+
+Most everyday changes (contact details, cities, areas, courses, FAQs, headings) can be made in the admin panel without
+touching these files. The files are the starting point the panel works from.
 
 | To change | Edit |
 |---|---|

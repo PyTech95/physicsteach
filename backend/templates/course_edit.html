@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, area, check, faq_editor %}
+{% block title %}{{ 'Add a course' if new else c.name }}{% endblock %}
+{% block body %}
+<p class="crumbs"><a href="{{ url_for('admin_courses') }}">Courses</a> /</p>
+<h1>{{ 'Add a course' if new else c.name }}</h1>
+<form method="post" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <section class="card stack">
+    <h2>Text</h2>
+    <div class="grid2">
+      {{ field('name', 'Course name', c.name, 'For example: Class 8 Physics', 'text', true) }}
+      {% if c.custom %}{{ field('label', 'Short name', c.label, 'Used in headings such as “Class 8 physics teacher in Pune”. For example: Class 8') }}{% endif %}
+    </div>
+    {{ area('one', 'One-line summary', c.one, 2, 'Shown on the course card and under the heading.') }}
+    {{ area('intro', 'About the course', c.intro|join('\n\n'), 8, 'Leave an empty line between paragraphs.') }}
+    {{ area('plan', 'How it is taught (points)', c.plan|join('\n'), 5, 'One point on each line.') }}
+    {{ area('facts', 'At a glance', c.facts|map('join', ': ')|join('\n'), 4, 'One on each line, as  Label: detail.  For example  Mode: Live online classes') }}
+  </section>
+  {% if c.custom %}
+  <section class="card stack">
+    <h2>Syllabus and worked example</h2>
+    <fieldset class="checks"><legend>Chapter notes to link (optional)</legend>
+      {% for n in (9, 10, 11, 12) %}<label class="check check--inline"><input type="checkbox" name="class_{{ n }}" value="1"{% if n in c.classes %} checked{% endif %}><span>Class {{ n }}</span></label>{% endfor %}
+    </fieldset>
+    <div class="f"><label for="i-board">Worked example on the blackboard</label>
+      <select id="i-board" name="board">{% for bid, q in boards.items() %}<option value="{{ bid }}"{% if bid == c.board %} selected{% endif %}>{{ q|truncate(90) }}</option>{% endfor %}</select></div>
+  </section>
+  {% endif %}
+  <section class="card stack">
+    <h2>Questions about this course</h2>
+    {{ faq_editor(c.faqs, 2) }}
+  </section>
+  <section class="card stack">
+    <h2>Pages</h2>
+    {{ check('show', 'Show this course on the website', not c.hidden, 'Switch off to remove the course and all of its pages.') }}
+    {{ check('city_pages', 'One page for every city', c.city_pages, 'For example “' ~ (c.label or c.name or 'Course') ~ ' physics teacher in Pune”.') }}
+    {% if c.area_capable %}
+    {{ check('area_focus', 'One page for every area of the main cities', c.area_focus, 'The main cities are the ones marked “main city” under Cities and areas.') }}
+    {{ check('area_other', 'One page for every area of the other cities', c.area_other, 'Adds many pages. Add them in steps so Google can keep up.') }}
+    {% endif %}
+  </section>
+  <div class="actions">
+    <button class="btn" type="submit">{{ 'Add course' if new else 'Save' }}</button>
+    {% if not new and c.custom %}<button class="linkbtn danger" type="submit" name="action" value="delete" data-confirm="Remove this course and its pages?">Remove this course</button>{% endif %}
+    {% if not new and not c.custom %}<button class="linkbtn" type="submit" name="action" value="reset" data-confirm="Put the original text and page settings back for this course?">Put the original back</button>{% endif %}
+  </div>
+</form>
+<script src="{{ url_for('admin_static', name='admin.js') }}" defer></script>
+{% endblock %}

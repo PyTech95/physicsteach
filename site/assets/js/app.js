@@ -12,7 +12,8 @@
     });
   }
 
-  // Demo form: no server needed. It opens WhatsApp with the details filled in.
+  // Demo form: saves the request for the admin panel (when the page names a place to send it)
+  // and opens WhatsApp with the details filled in. WhatsApp opens even if the save fails.
   var form = document.getElementById('demo-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -26,6 +27,18 @@
         return;
       }
       msg.textContent = '';
+      var api = form.getAttribute('data-api');
+      if (api && window.fetch) {
+        try {
+          fetch(api, {
+            method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name, phone: phone, course: form.elements.course.value, area: form.elements.area.value.trim(),
+              website: form.elements.website ? form.elements.website.value : '', page: location.pathname
+            })
+          }).catch(function () {});
+        } catch (err) { /* WhatsApp still opens */ }
+      }
       var lines = [
         'Hello SR Sir, I would like to book a demo class.',
         'Name: ' + name,
