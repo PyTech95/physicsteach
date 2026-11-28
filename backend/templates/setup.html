@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Create the admin account{% endblock %}
+{% block solo %}
+<h1>Create the admin account</h1>
+<p>This page works once. Choose the ID and password you will sign in with. Nobody else is shown them.</p>
+{% if error %}<p class="flash flash--error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% if code_ok %}<input type="hidden" name="code" value="{{ code }}">
+  {% else %}
+  <div class="f"><label for="c">Setup code</label><input id="c" name="code" value="{{ code }}" required autocomplete="off">
+    <p class="hint">The code is in the setup link. It is also printed in the server log when the app starts, and on Render it is the SETUP_CODE value under Environment.</p></div>
+  {% endif %}
+  <div class="f"><label for="u">Admin ID</label><input id="u" name="username" autocomplete="username" required>
+    <p class="hint">3 to 32 letters or numbers, no spaces. For example: admin</p></div>
+  <div class="f"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="new-password" minlength="10" required>
+    <p class="hint">At least 10 characters.</p></div>
+  <div class="f"><label for="p2">Password again</label><input id="p2" name="password2" type="password" autocomplete="new-password" minlength="10" required></div>
+  <button class="btn" type="submit">Create admin account</button>
+</form>
+{% endblock %}

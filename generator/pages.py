@@ -1,5 +1,6 @@
 """Every page on the site is registered here. build.py renders them."""
-from core import (ttl, SITE, PAGES, T, TF, ALMA, GY, SINCE, PHONE, TEL, WA, DEMO, ORG_ID, PERSON_ID, ICON_PHONE, ICON_CHAT,
+import core
+from core import (tx, ttl, SITE, PAGES, T, TF, ALMA, GY, SINCE, PHONE, TEL, WA, DEMO, ORG_ID, PERSON_ID, ICON_PHONE, ICON_CHAT,
                   esc, slugify, pick, tc, join_and, u, page, hero, board, sec, steps_html, ticks, links, course_rows,
                   kv, faq_html, demo_box, cta_buttons, org_schema, crumb_schema, faq_schema, service_schema,
                   course_schema)
@@ -16,6 +17,9 @@ CH_BY_CLASS = {cls: [c for c in CHAPTERS if c["cls"] == cls] for cls in (9, 10, 
 BOARD_IDS = list(BOARDS)
 HOME = [("Home", "/")]
 N_CITIES = len(CITIES)
+FIRST_CITIES = ", ".join(c["name"] for c in CITIES[:4]) + (" and %d more" % (N_CITIES - 4) if N_CITIES > 4 else "")
+core.FOOT_CITIES[:] = [("Physics teacher in " + c["name"], "/physics-teacher-in-%s/" % c["slug"]) for c in CITIES[:4]] + [
+    ("All cities", "/physics-teacher-near-me/")]
 
 
 # ------------------------------------------------------------------ naming + paths
@@ -70,7 +74,7 @@ def city_full(c): return c["name"] + (" (%s)" % c["aka"] if c["aka"] else "")
 
 # ------------------------------------------------------------------ shared copy
 FEES_FAQ = ("What are the fees?",
-            "Fees depend on the class and the course. Call or WhatsApp %s for the current fee and batch details." % PHONE)
+            tx("fees_answer"))
 
 
 def demo_faq(where=""):
@@ -131,7 +135,7 @@ def course_faqs(cs, city=None):
 def course_intro(cs, city=None):
     if cs == "state-cet" and city:
         cet = city["cet"]
-        return [cet["blurb"], COURSES[cs]["intro"][1] + " " + cet["angle"]]
+        return [cet["blurb"], COURSES[cs]["intro"][-1] + " " + cet["angle"]]
     return COURSES[cs]["intro"]
 
 
@@ -167,7 +171,18 @@ def local_angle(cs, city):
     if cs == "board-exam-physics":
         return ("Schools in %s follow %s. The Class 12 physics syllabus is largely shared across boards; the style of "
                 "the question paper is what changes." % (n, b))
-    return cet["angle"]
+    if cs == "state-cet":
+        return cet["angle"]
+    return ("Schools in %s follow %s. Mention the student's class and board when you book, so the classes start at "
+            "the right level." % (n, b))
+
+
+def cet_more(city):
+    """Link to the city's state-exam page, when those pages are switched on."""
+    if "state-cet" not in CITY_LEVEL_COURSES:
+        return ""
+    return ' <a href="%s">More on %s physics in %s</a>.' % (
+        u(cc_path(city, "state-cet")), esc(city["cet"]["name"]), esc(city["name"]))
 
 
 def zone_sentence(zone, area):
@@ -297,9 +312,7 @@ def sim_block():
 
 def reg_home():
     def build():
-        h = hero("Online physics classes for IIT-JEE, NEET and Classes 9 to 12",
-                 "Taught live by %s (%s), an %s graduate who has taught physics since %s. The concept first, then "
-                 "numericals on the board, then your doubts." % (T, TF, ALMA, SINCE), "projectile", facts=True,
+        h = hero(tx("home_h1"), tx("home_lede"), "projectile", facts=True,
                  guide_alt="Illustration of a physics teacher explaining a problem at the blackboard")
         exams = ('<div class="exams"><div class="wrap"><b>Classes for</b>%s</div></div>' % "".join(
             "<span>%s</span>" % e for e in ("JEE Main", "JEE Advanced", "NEET", "Olympiad (NSEP)", "CBSE", "ISC", "State boards", "MHT-CET", "KCET", "CUET")))
@@ -379,9 +392,7 @@ def reg_home():
         return (h + exams + stats + online + courses + why + play + how + duo + who + vid + cities + notes + fq + demo_box(),
                 org_schema() + [faq_schema(faqs)])
 
-    page("/", "core", "%s: Online Physics Classes with %s for IIT-JEE, NEET, 9–12" % (BRAND, T),
-         "Live online physics classes with %s (%s), %s graduate teaching since %s. Classes 9 to 12, IIT-JEE, NEET "
-         "and board exams. Book a demo class." % (T, TF, ALMA, SINCE), build)
+    page("/", "core", tx("home_title"), tx("home_desc"), build)
 
 
 def teacher_pic():
@@ -445,9 +456,8 @@ def reg_online():
 
     def build():
         from core import asset
-        lede = ("Join from home in any city. %s (%s), an %s graduate, teaches every class live for Classes 9 to 12, "
-                "IIT-JEE and NEET." % (T, TF, ALMA))
-        h = hero("Live online physics classes with %s" % T, lede, "pendulum")
+        lede = tx("online_lede")
+        h = hero(tx("online_h1"), lede, "pendulum")
         look = sec('<div class="split"><img class="split__art" src="%s" alt="Illustration of a live online physics class on a laptop and a '
                    'phone, with the teacher at the board and a student asking a doubt" width="520" height="340"><div><span class="live">Live class</span>'
                    "<h2>What an online class looks like</h2><p class=\"sec__intro\">The board, the teacher and your doubts, on the "
@@ -479,7 +489,7 @@ def reg_online():
 def reg_about():
     def build():
         h = hero("About %s (%s)" % (T, TF),
-                 "Physics teacher. %s, class of %s. Teaching since %s." % (ALMA, GY, SINCE))
+                 tx("about_lede"))
         body = sec('<div class="teacher">%s<div class="prose"><p>%s is the name students use for %s. He graduated '
                    "from %s in %s and began teaching physics the following year. In the %s years since, he has taught "
                    "at IIT-JEE coaching institutes in Patna and Delhi and guided %s students to selections in "
@@ -544,14 +554,18 @@ def reg_simple_pages():
                      "Google sets cookies for this purpose.</p>") if SITE["ga4_id"] else (
                      "<h2>Cookies and tracking</h2><p>This website sets no cookies of its own and runs no analytics or "
                      "advertising trackers.</p>")
-        body = ('<div class="prose"><h2>What you send us</h2><p>The demo form on this site does not store anything. '
+        form = ("When you fill in the demo form, the name, phone number, class and area you enter are saved so that "
+                "%s's team can call you back. The form also opens WhatsApp on your device with the same details typed "
+                "into a message." % esc(T)) if SITE.get("lead_api") else (
+                "The demo form on this site does not store anything. "
                 "It opens WhatsApp on your device with your details typed into a message, and nothing is sent until "
-                "you press send in WhatsApp. If you call, message or email, we receive your name, phone number and "
+                "you press send in WhatsApp.")
+        body = ('<div class="prose"><h2>What you send us</h2><p>%s If you call, message or email, we receive your name, phone number and '
                 "whatever you choose to tell us.</p><h2>How it is used</h2><p>Only to reply to you and to arrange "
                 "classes. It is not sold or passed to anyone for marketing.</p>%s<h2>YouTube</h2><p>Video players on "
                 "this site load from YouTube only when you press play. From that point YouTube's own privacy policy "
                 'applies.</p><h2>Questions</h2><p>Call %s or write to <a href="mailto:%s">%s</a>.</p></div>'
-                % (analytics, esc(PHONE), esc(SITE["email"]), esc(SITE["email"])))
+                % (form, analytics, esc(PHONE), esc(SITE["email"]), esc(SITE["email"])))
         return h + sec(body), [crumb_schema(HOME, "Privacy", "/privacy/")]
     page("/privacy/", "core", "Privacy | %s" % BRAND,
          "What the %s website collects and how the details you send are used." % BRAND, privacy,
@@ -613,7 +627,7 @@ def reg_courses():
             cover = "<h2>What the course covers</h2><div class=\"cols\"><div class=\"prose\">%s</div>%s</div>" % (
                 paras(c["intro"]), ticks(c["plan"] + ["Regular tests, with a progress report shared with parents"]) if c["plan"] else "")
             parts.append(sec(cover))
-            if cs == "state-cet":
+            if cs == "state-cet" and cs in CITY_LEVEL_COURSES:
                 seen, blocks = [], []
                 for city in CITIES:
                     cet = city["cet"]
@@ -734,8 +748,8 @@ def reg_cities():
         return (h + sec(grid) + sec('<h2>City by city</h2><div class="dir">%s</div>' % "".join(blocks)) + demo_box(),
                 [crumb_schema(HOME, "Cities", hub_path)])
     page(hub_path, "city", "Physics Teacher Near Me: Online Classes in %d Cities | %s" % (N_CITIES, BRAND),
-         "Find live online physics classes with %s (%s) for your city: Bangalore, Pune, Mumbai, Delhi and %d more. "
-         "Classes 9 to 12, IIT-JEE and NEET." % (T, TF, N_CITIES - 4), hub, crumbs=HOME, here="Cities", nav=hub_path)
+         "Find live online physics classes with %s (%s) for your city: %s. "
+         "Classes 9 to 12, IIT-JEE and NEET." % (T, TF, FIRST_CITIES), hub, crumbs=HOME, here="Cities", nav=hub_path)
 
     ccr = HOME + [("Cities", hub_path)]
     for city in CITIES:
@@ -754,11 +768,11 @@ def reg_city(city, ccr, hub_path):
         h = hero("Physics teacher in %s" % name, lede, pick(city["slug"], BOARD_IDS))
         rows = [(c_name(cs, city), c_one(cs, city), cc_path(city, cs)) for cs in CITY_LEVEL_COURSES]
         courses = sec("<h2>Physics courses for students in %s</h2>%s" % (esc(name), course_rows(rows)))
-        prep = sec('<h2>How students in %s prepare</h2><div class="prose"><p>%s</p><p>%s</p><h3>%s physics</h3><p>%s '
-                   '<a href="%s">More on %s physics in %s</a>.</p><p><a class="btn btn--line" href="%s">How online classes '
+        prep = sec('<h2>How students in %s prepare</h2><div class="prose"><p>%s</p><p>%s</p><h3>%s physics</h3><p>%s%s</p>'
+                   '<p><a class="btn btn--line" href="%s">How online classes '
                    "work for %s students</a></p></div>" % (
                        esc(name), esc(city["study"]), esc(city["online"]), esc(cet["name"]), esc(cet["blurb"]),
-                       u(cc_path(city, "state-cet")), esc(cet["name"]), esc(name), u(online_city_path(city)), esc(name)))
+                       cet_more(city), u(online_city_path(city)), esc(name)))
         zones = "".join('<div class="zone"><h3>%s</h3><p>%s</p>%s</div>' % (
             esc(z["name"]), esc(z["blurb"][0].upper() + z["blurb"][1:] + "."),
             links([(a, area_path(city, a)) for a in z["areas"]])) for z in city["zones"])
@@ -856,11 +870,13 @@ def reg_area(city, zone, area, city_cr, hub_path, acs):
         how = sec("<h2>How every class runs</h2>%s" % steps_html())
         k = AREA_INDEX[(city["slug"], area)]
         qs = [MIXED[(k * 5 + j * 11) % len(MIXED)] for j in range(3)]
-        tip_course = acs[k % len(acs)]
-        tip = TIPS[tip_course][(k * 5) % 6]
+        tip = ""
+        if acs:
+            tip_course = acs[k % len(acs)]
+            tip = '<p class="mt"><b>A tip for %s physics.</b> %s</p>' % (
+                esc(c_kw(tip_course, city)), esc(TIPS[tip_course][(k * 5) % 6]))
         tryit = sec('<h2>Three physics questions to try</h2><p class="sec__intro">Solve each on paper first, then open the '
-                    'answer.</p>%s<p class="mt"><b>A tip for %s physics.</b> %s</p>' % (
-                        qa_html(qs), esc(c_kw(tip_course, city)), esc(tip)), cls="sec--white")
+                    'answer.</p>%s%s' % (qa_html(qs), tip), cls="sec--white")
         faqs = [home_tuition_faq(area, k + 1), best_faq(area, "", k + 1), FEES_FAQ, demo_faq(area)]
         fq = sec("<h2>Questions from %s</h2>%s" % (esc(area), faq_html(faqs)))
         nearby = sec("<h2>Nearby areas in %s</h2>%s" % (esc(name), links(
@@ -954,8 +970,8 @@ def reg_online_cities():
                        cls="sec--sky")
             rows = [(c_name(cs, city), c_one(cs, city), cc_path(city, cs)) for cs in CITY_LEVEL_COURSES]
             courses = sec("<h2>Online physics courses for %s students</h2>%s" % (esc(name), course_rows(rows)))
-            prep = sec('<h2>What %s students prepare for</h2><div class="prose"><p>%s</p><p>%s <a href="%s">More on %s physics in %s</a>.</p></div>' % (
-                esc(name), esc(city["study"]), esc(cet["blurb"]), u(cc_path(city, "state-cet")), esc(cet["name"]), esc(name)), cls="sec--white")
+            prep = sec('<h2>What %s students prepare for</h2><div class="prose"><p>%s</p><p>%s%s</p></div>' % (
+                esc(name), esc(city["study"]), esc(cet["blurb"]), cet_more(city)), cls="sec--white")
             get = sec("<h2>What an online student in %s gets</h2>%s" % (esc(name), kv([
                 ("Travel", "No travel at all. The class starts at home."),
                 ("Teacher", "%s teaches every class, from the first one to the exam." % T),

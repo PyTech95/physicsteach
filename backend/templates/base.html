@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{% block title %}Admin{% endblock %} | PhysicsTeach admin</title>
+<link rel="stylesheet" href="{{ url_for('admin_static', name='admin.css') }}">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+{% set nav = [('Dashboard', 'admin_home', '/admin/'), ('Leads', 'admin_leads', '/admin/leads'),
+              ('Contact details', 'admin_contact', '/admin/contact'), ('Cities and areas', 'admin_cities', '/admin/cities'),
+              ('Courses', 'admin_courses', '/admin/courses'), ('Page text', 'admin_text', '/admin/text'),
+              ('Publish', 'admin_publish', '/admin/publish'), ('Password', 'admin_account', '/admin/account')] %}
+{% if admin %}
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="/admin/"><b>PhysicsTeach</b><span>admin panel</span></a>
+    <nav aria-label="Admin"><ul>
+      {% for label, ep, href in nav %}
+      <li><a href="{{ href }}"{% if request.endpoint and (request.endpoint == ep or (ep not in ('admin_home',) and request.path.startswith(href))) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul></nav>
+    <div class="side__foot">
+      <a href="/" target="_blank" rel="noopener">Open the website</a>
+      <a href="/panel/" target="_blank" rel="noopener">List of all pages</a>
+      <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="linkbtn" type="submit">Sign out ({{ admin.username }})</button></form>
+    </div>
+  </aside>
+  <main class="main">
+    {% if build.status == 'building' %}
+    <div class="pending pending--busy">The website is being rebuilt. <a href="{{ url_for('admin_publish') }}">See progress</a></div>
+    {% elif dirty and request.endpoint != 'admin_publish' %}
+    <form class="pending" method="post" action="{{ url_for('admin_publish') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <span>You have saved changes that are not on the website yet.</span><button class="btn btn--dark" type="submit">Publish now</button></form>
+    {% endif %}
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="flash{% if cat == 'error' %} flash--error{% endif %}" role="status">{{ msg }}</p>{% endfor %}
+    {% block body %}{% endblock %}
+  </main>
+</div>
+{% else %}
+<main class="solo">
+  <div class="solo__card">
+    <p class="solo__brand"><b>PhysicsTeach</b> admin panel</p>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="flash{% if cat == 'error' %} flash--error{% endif %}">{{ msg }}</p>{% endfor %}
+    {% block solo %}{% endblock %}
+  </div>
+</main>
+{% endif %}
+</body>
+</html>

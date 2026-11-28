@@ -39,6 +39,29 @@ SITE = {
     "photo": "",                                # portrait for the About block, e.g. "img/sr-sir.jpg" (4:5, put it in generator/assets/img/)
     "hero_photo": "",                           # cut-out of SR Sir (transparent PNG/WebP, standing, about 400x940) shown at the blackboard
     "demo_label": "Book a demo class",          # change to "Book a free demo class" if the demo is free
+
+    # --- Demo form --------------------------------------------------------
+    # Where the demo form saves each request, as well as opening WhatsApp. "/api/lead" is the
+    # backend in /backend. Set to "" if the HTML is hosted without the backend (WhatsApp only).
+    "lead_api": "/api/lead",
+}
+
+# Wording that can be changed from the admin panel (Page text). These tokens are filled in
+# for you: {brand} {teacher} {teacher_full} {alma} {grad_year} {since} {years} {students} {phone} {city}
+TEXT = {
+    "home_title": "{brand}: Online Physics Classes with {teacher} for IIT-JEE, NEET, 9–12",
+    "home_desc": ("Live online physics classes with {teacher} ({teacher_full}), {alma} graduate teaching since {since}. "
+                  "Classes 9 to 12, IIT-JEE, NEET and board exams. Book a demo class."),
+    "home_h1": "Online physics classes for IIT-JEE, NEET and Classes 9 to 12",
+    "home_lede": ("Taught live by {teacher} ({teacher_full}), an {alma} graduate who has taught physics since {since}. "
+                  "The concept first, then numericals on the board, then your doubts."),
+    "topbar": "Live online physics classes across India, by an {alma} graduate",
+    "online_h1": "Live online physics classes with {teacher}",
+    "online_lede": ("Join from home in any city. {teacher} ({teacher_full}), an {alma} graduate, teaches every class "
+                    "live for Classes 9 to 12, IIT-JEE and NEET."),
+    "about_lede": "Physics teacher. {alma}, class of {grad_year}. Teaching since {since}.",
+    "fees_answer": "Fees depend on the class and the course. Call or WhatsApp {phone} for the current fee and batch details.",
+    "demo_sub": "See how {teacher} teaches before you decide. Send your details on WhatsApp to fix a time, or call.",
 }
 
 # Courses generated for every locality in a focus city / every locality elsewhere.
@@ -56,3 +79,9 @@ CITY_LEVEL_COURSES = FOCUS_CITY_COURSES + ["foundation-physics", "olympiad-physi
 # <meta name="robots" content="noindex,follow"> and left out of the sitemaps,
 # so you can launch the strongest pages first and open the rest later.
 NOINDEX_TIERS = []
+
+# Changes saved from the admin panel (see overrides.py). Does nothing on a plain build.
+from overrides import apply_site, course_lists   # noqa: E402
+apply_site(SITE, TEXT)
+FOCUS_CITY_COURSES, OTHER_CITY_COURSES, CITY_LEVEL_COURSES = course_lists(
+    FOCUS_CITY_COURSES, OTHER_CITY_COURSES, CITY_LEVEL_COURSES)

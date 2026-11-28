@@ -241,6 +241,7 @@ ul,ol{margin:0;padding:0}
   background:var(--paper);border:1.5px solid #8C99AE;border-radius:8px}
 .lead input:focus,.lead select:focus{outline:3px solid var(--pen);outline-offset:1px;border-color:var(--pen)}
 .lead .fine{margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{font-weight:700;color:var(--red)}
 
 /* ---------- FAQ */

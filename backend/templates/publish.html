@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Publish{% endblock %}
+{% block body %}
+<h1>Publish</h1>
+<p class="lede">Saving a change keeps it here. Publishing rebuilds every page of the website with your changes. If something is wrong, the website stays exactly as it was and the reason is shown here.</p>
+<section class="card stack" id="pub" data-status="{{ build.status }}">
+  <p class="pub__state" id="pub-state">
+    {% if build.status == 'building' %}Rebuilding the website…
+    {% elif build.status == 'error' %}The last rebuild failed, so the website was left unchanged.
+    {% elif dirty %}You have saved changes that are not on the website yet.
+    {% else %}The website is up to date.{% endif %}
+  </p>
+  <p class="flash {{ 'flash--error' if build.status == 'error' else '' }}" id="pub-msg"{% if not build.message %} hidden{% endif %}>{{ build.message }}</p>
+  <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn" type="submit" id="pub-btn"{% if build.status == 'building' %} disabled{% endif %}>Publish now</button></form>
+  {% if last %}<p class="muted">Last published {{ last.at|ist }} India time: {{ last.pages }} pages.</p>
+  {% elif not has_changes %}<p class="muted">Nothing has been changed from this panel yet. The website is the version from the code.</p>{% endif %}
+</section>
+{% if last and last.by_tier %}
+<section class="card"><h2>Pages on the website</h2>
+<dl class="kv">
+  {% for key, label in [('core', 'Main pages'), ('course', 'Course pages'), ('notes', 'Chapter notes'), ('city', 'City pages'), ('city-course', 'City and course pages'), ('locality', 'Area pages'), ('locality-course', 'Area and course pages')] %}
+  <div><dt>{{ label }}</dt><dd>{{ last.by_tier.get(key, 0) }}</dd></div>
+  {% endfor %}
+</dl></section>
+{% endif %}
+{% if has_changes %}
+<section class="card stack"><h2>Start again from the original website</h2>
+<p>Removes every change made in this panel: contact details, cities, courses and page text. Leads are not touched.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <button class="linkbtn danger" type="submit" name="action" value="reset" data-confirm="Remove every change made in this panel? Leads are kept.">Remove all changes</button></form>
+</section>
+{% endif %}
+<script src="{{ url_for('admin_static', name='admin.js') }}" defer></script>
+{% endblock %}
