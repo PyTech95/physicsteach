@@ -1,0 +1,1464 @@
+[
+ {
+  "cls": 9,
+  "n": 1,
+  "slug": "motion",
+  "name": "Motion",
+  "summary": "Motion is where physics starts: describing how far, how fast and in which direction something moves, first in words, then with graphs, then with three equations.",
+  "topics": [
+   "Distance and displacement",
+   "Speed and velocity",
+   "Acceleration",
+   "Distance-time and velocity-time graphs",
+   "The three equations of motion",
+   "Uniform circular motion"
+  ],
+  "formulas": [
+   [
+    "First equation",
+    "v = u + at"
+   ],
+   [
+    "Second equation",
+    "s = ut + ½at<sup>2</sup>"
+   ],
+   [
+    "Third equation",
+    "v<sup>2</sup> = u<sup>2</sup> + 2as"
+   ],
+   [
+    "Average speed",
+    "average speed = total distance ÷ total time"
+   ]
+  ],
+  "slips": [
+   "Treating distance and displacement as the same thing. One full lap of a 400 m track is 400 m of distance and zero displacement.",
+   "Forgetting the minus sign on acceleration when a body is slowing down."
+  ],
+  "exam": "Graph reading and equation-of-motion numericals from this chapter appear in almost every Class 9 paper, and the same ideas return in Class 11."
+ },
+ {
+  "cls": 9,
+  "n": 2,
+  "slug": "force-and-laws-of-motion",
+  "name": "Force and Laws of Motion",
+  "summary": "Newton's three laws explain why things start moving, stop moving or change direction. The chapter turns the everyday idea of a push or pull into something you can calculate.",
+  "topics": [
+   "Balanced and unbalanced forces",
+   "Inertia and the first law",
+   "Momentum",
+   "The second law, F = ma",
+   "The third law: action and reaction"
+  ],
+  "formulas": [
+   [
+    "Momentum",
+    "p = mv"
+   ],
+   [
+    "Second law",
+    "F = ma"
+   ],
+   [
+    "Force from change in momentum",
+    "F = (mv − mu) ÷ t"
+   ],
+   [
+    "Unit of force",
+    "1 N = 1 kg m s<sup>−2</sup>"
+   ]
+  ],
+  "slips": [
+   "Saying action and reaction cancel out. They act on two different bodies, so they never cancel.",
+   "Using mass in grams in F = ma. Convert to kilograms first."
+  ],
+  "exam": "Expect reasoning questions on inertia and short numericals on F = ma. This chapter is the base for Laws of Motion in Class 11."
+ },
+ {
+  "cls": 9,
+  "n": 3,
+  "slug": "gravitation",
+  "name": "Gravitation",
+  "summary": "One law explains a falling apple and an orbiting Moon. The chapter also covers weight, pressure in fluids and why some things float.",
+  "topics": [
+   "Universal law of gravitation",
+   "Free fall and the value of g",
+   "Mass and weight",
+   "Thrust and pressure",
+   "Buoyancy and Archimedes' principle"
+  ],
+  "formulas": [
+   [
+    "Law of gravitation",
+    "F = G m<sub>1</sub>m<sub>2</sub> ÷ r<sup>2</sup>"
+   ],
+   [
+    "Acceleration due to gravity",
+    "g = GM ÷ R<sup>2</sup>"
+   ],
+   [
+    "Weight",
+    "W = mg"
+   ],
+   [
+    "Pressure",
+    "pressure = thrust ÷ area"
+   ]
+  ],
+  "slips": [
+   "Mixing up mass and weight. Mass stays the same everywhere; weight changes with g.",
+   "Measuring r from the surface. In the gravitation formula, r is measured between centres."
+  ],
+  "exam": "Questions compare weight on Earth and Moon, apply free-fall equations and ask for reasons behind floating and sinking."
+ },
+ {
+  "cls": 9,
+  "n": 4,
+  "slug": "work-and-energy",
+  "name": "Work and Energy",
+  "summary": "Work has a strict meaning in physics: a force must move something along its direction. From that one definition come kinetic energy, potential energy and power.",
+  "topics": [
+   "Work done by a constant force",
+   "Kinetic energy",
+   "Potential energy",
+   "Law of conservation of energy",
+   "Power"
+  ],
+  "formulas": [
+   [
+    "Work",
+    "W = F × s"
+   ],
+   [
+    "Kinetic energy",
+    "E<sub>k</sub> = ½mv<sup>2</sup>"
+   ],
+   [
+    "Potential energy",
+    "E<sub>p</sub> = mgh"
+   ],
+   [
+    "Power",
+    "P = W ÷ t"
+   ]
+  ],
+  "slips": [
+   "Counting work when there is no displacement. Holding a heavy bag still does no work on the bag.",
+   "Forgetting that doubling speed makes kinetic energy four times, not two."
+  ],
+  "exam": "Numericals on kinetic and potential energy are standard, and energy conservation in free fall is a favourite five-marker."
+ },
+ {
+  "cls": 9,
+  "n": 5,
+  "slug": "sound",
+  "name": "Sound",
+  "summary": "Sound is a wave that needs a medium. The chapter covers how it is produced, how it travels, how it reflects and what the human ear can and cannot hear.",
+  "topics": [
+   "Production and propagation of sound",
+   "Longitudinal waves: compressions and rarefactions",
+   "Frequency, amplitude and wavelength",
+   "Speed of sound in different media",
+   "Reflection of sound and echo",
+   "Range of hearing and ultrasound"
+  ],
+  "formulas": [
+   [
+    "Wave speed",
+    "v = fλ"
+   ],
+   [
+    "Frequency and time period",
+    "f = 1 ÷ T"
+   ],
+   [
+    "Echo distance",
+    "distance to reflector = (v × t) ÷ 2"
+   ]
+  ],
+  "slips": [
+   "Forgetting to halve the distance in echo problems. The sound travels there and back.",
+   "Confusing pitch with loudness. Pitch depends on frequency; loudness on amplitude."
+  ],
+  "exam": "Echo numericals and wave-term definitions are asked every year."
+ },
+ {
+  "cls": 10,
+  "n": 1,
+  "slug": "light-reflection-and-refraction",
+  "name": "Light: Reflection and Refraction",
+  "summary": "The most numerical-heavy physics chapter in Class 10. Mirrors and lenses follow two short formulas, and nearly every mistake comes from the sign convention.",
+  "topics": [
+   "Laws of reflection",
+   "Spherical mirrors and ray diagrams",
+   "Mirror formula and magnification",
+   "Refraction and Snell's law",
+   "Refractive index",
+   "Lenses, lens formula and power"
+  ],
+  "formulas": [
+   [
+    "Mirror formula",
+    "1/v + 1/u = 1/f"
+   ],
+   [
+    "Magnification (mirror)",
+    "m = −v ÷ u"
+   ],
+   [
+    "Lens formula",
+    "1/v − 1/u = 1/f"
+   ],
+   [
+    "Magnification (lens)",
+    "m = v ÷ u"
+   ],
+   [
+    "Refractive index",
+    "n = c ÷ v"
+   ],
+   [
+    "Power of a lens",
+    "P = 1 ÷ f (f in metres)"
+   ]
+  ],
+  "slips": [
+   "Dropping the sign convention. Object distance u is negative for every real object placed in front of the mirror or lens.",
+   "Using f in centimetres when finding power. Power in dioptres needs f in metres."
+  ],
+  "exam": "Ray diagrams, a mirror or lens numerical and a power-of-lens question appear in nearly every board paper."
+ },
+ {
+  "cls": 10,
+  "n": 2,
+  "slug": "human-eye-and-colourful-world",
+  "name": "The Human Eye and the Colourful World",
+  "summary": "How the eye focuses, what goes wrong in common vision defects, and why the sky is blue and the setting Sun is red.",
+  "topics": [
+   "Structure of the eye and accommodation",
+   "Myopia, hypermetropia and presbyopia",
+   "Correcting defects with lenses",
+   "Refraction through a prism and dispersion",
+   "Atmospheric refraction",
+   "Scattering of light"
+  ],
+  "formulas": [
+   [
+    "Power of a correcting lens",
+    "P = 1 ÷ f (f in metres)"
+   ],
+   [
+    "Near point of a normal eye",
+    "about 25 cm"
+   ],
+   [
+    "Far point of a normal eye",
+    "infinity"
+   ]
+  ],
+  "slips": [
+   "Swapping the lenses: myopia is corrected with a concave lens, hypermetropia with a convex lens.",
+   "Explaining the blue sky with refraction. It is scattering."
+  ],
+  "exam": "This is a reasoning chapter. Expect 'give reason' questions and a labelled diagram of a defect and its correction."
+ },
+ {
+  "cls": 10,
+  "n": 3,
+  "slug": "electricity",
+  "name": "Electricity",
+  "summary": "Current, potential difference and resistance, tied together by Ohm's law. Once series and parallel circuits are clear, the rest of the chapter is steady calculation.",
+  "topics": [
+   "Electric current and potential difference",
+   "Ohm's law",
+   "Resistance and resistivity",
+   "Resistors in series and in parallel",
+   "Heating effect of current",
+   "Electric power and energy"
+  ],
+  "formulas": [
+   [
+    "Current",
+    "I = Q ÷ t"
+   ],
+   [
+    "Ohm's law",
+    "V = IR"
+   ],
+   [
+    "Resistance of a wire",
+    "R = ρL ÷ A"
+   ],
+   [
+    "Series",
+    "R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>"
+   ],
+   [
+    "Parallel",
+    "1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>"
+   ],
+   [
+    "Heat produced",
+    "H = I<sup>2</sup>Rt"
+   ],
+   [
+    "Power",
+    "P = VI = I<sup>2</sup>R = V<sup>2</sup> ÷ R"
+   ]
+  ],
+  "slips": [
+   "Adding parallel resistances directly. In parallel, add the reciprocals, then flip the answer.",
+   "Mixing up the kilowatt (power) and the kilowatt-hour (energy). 1 kWh = 3.6 × 10<sup>6</sup> J."
+  ],
+  "exam": "The highest-scoring physics chapter in the Class 10 board paper: circuit numericals, Ohm's law and power calculations."
+ },
+ {
+  "cls": 10,
+  "n": 4,
+  "slug": "magnetic-effects-of-electric-current",
+  "name": "Magnetic Effects of Electric Current",
+  "summary": "A current-carrying wire behaves like a magnet. The chapter is about field patterns and three hand rules, with very little calculation.",
+  "topics": [
+   "Magnetic field and field lines",
+   "Field due to a straight wire, a loop and a solenoid",
+   "Right-hand thumb rule",
+   "Force on a current-carrying conductor",
+   "Fleming's left-hand rule",
+   "Domestic electric circuits"
+  ],
+  "formulas": [
+   [
+    "Right-hand thumb rule",
+    "thumb along the current, curled fingers give the field direction"
+   ],
+   [
+    "Fleming's left-hand rule",
+    "forefinger = field, middle finger = current, thumb = force"
+   ]
+  ],
+  "slips": [
+   "Using the wrong hand. Field direction uses the right hand; force on a conductor uses the left.",
+   "Drawing field lines that cross. They never do."
+  ],
+  "exam": "Diagrams of field lines, statements of the hand rules and questions on fuses and earthing are the usual pattern."
+ },
+ {
+  "cls": 11,
+  "n": 1,
+  "slug": "units-and-measurements",
+  "name": "Units and Measurements",
+  "summary": "Every later chapter depends on units and dimensions. Dimensional analysis is also the quickest way to check an answer in an exam.",
+  "topics": [
+   "SI base and derived units",
+   "Dimensions and dimensional formulae",
+   "Checking equations with dimensional analysis",
+   "Significant figures",
+   "Errors in measurement (needed for JEE and NEET)"
+  ],
+  "formulas": [
+   [
+    "Force",
+    "[F] = M L T<sup>−2</sup>"
+   ],
+   [
+    "Energy",
+    "[E] = M L<sup>2</sup> T<sup>−2</sup>"
+   ],
+   [
+    "Error in a product or quotient",
+    "Δz/z = Δa/a + Δb/b"
+   ],
+   [
+    "Error in a power",
+    "if z = a<sup>n</sup>, then Δz/z = n Δa/a"
+   ]
+  ],
+  "slips": [
+   "Trusting a formula just because its dimensions match. Dimensional analysis cannot catch a wrong numerical constant.",
+   "Subtracting errors in a quotient. Relative errors always add."
+  ],
+  "exam": "One or two direct questions in JEE Main and NEET most years, usually on dimensions or error propagation."
+ },
+ {
+  "cls": 11,
+  "n": 2,
+  "slug": "motion-in-a-straight-line",
+  "name": "Motion in a Straight Line",
+  "summary": "Kinematics in one dimension, now with calculus. Velocity is the slope of the position-time graph and displacement is the area under the velocity-time graph.",
+  "topics": [
+   "Position, path length and displacement",
+   "Average and instantaneous velocity",
+   "Acceleration",
+   "Kinematic equations for uniform acceleration",
+   "Graphs of motion",
+   "Motion under gravity",
+   "Relative velocity (needed for JEE and NEET)"
+  ],
+  "formulas": [
+   [
+    "Instantaneous velocity",
+    "v = dx/dt"
+   ],
+   [
+    "Acceleration",
+    "a = dv/dt"
+   ],
+   [
+    "Kinematic equations",
+    "v = u + at;  s = ut + ½at<sup>2</sup>;  v<sup>2</sup> = u<sup>2</sup> + 2as"
+   ],
+   [
+    "Distance in the nth second",
+    "s<sub>n</sub> = u + ½a(2n − 1)"
+   ]
+  ],
+  "slips": [
+   "Using the kinematic equations when acceleration is not constant. Then you must integrate.",
+   "Losing track of signs in free-fall problems. Pick one direction as positive and keep it."
+  ],
+  "exam": "Graph-based questions and free-fall problems are regulars. The methods here are reused in every mechanics chapter."
+ },
+ {
+  "cls": 11,
+  "n": 3,
+  "slug": "motion-in-a-plane",
+  "name": "Motion in a Plane",
+  "summary": "Vectors arrive, and with them projectile motion and circular motion. The key idea: horizontal and vertical motions are independent.",
+  "topics": [
+   "Scalars and vectors",
+   "Vector addition and resolution",
+   "Projectile motion",
+   "Uniform circular motion",
+   "Relative velocity in two dimensions"
+  ],
+  "formulas": [
+   [
+    "Time of flight",
+    "T = 2u sin θ ÷ g"
+   ],
+   [
+    "Maximum height",
+    "H = u<sup>2</sup> sin<sup>2</sup>θ ÷ 2g"
+   ],
+   [
+    "Horizontal range",
+    "R = u<sup>2</sup> sin 2θ ÷ g"
+   ],
+   [
+    "Centripetal acceleration",
+    "a<sub>c</sub> = v<sup>2</sup> ÷ r = ω<sup>2</sup>r"
+   ]
+  ],
+  "slips": [
+   "Using the full speed u in the vertical equation. Only u sin θ acts vertically.",
+   "Assuming velocity is zero at the top of a projectile path. Only the vertical part is zero there."
+  ],
+  "exam": "Projectile motion is among the most frequently asked topics in JEE Main and NEET mechanics."
+ },
+ {
+  "cls": 11,
+  "n": 4,
+  "slug": "laws-of-motion",
+  "name": "Laws of Motion",
+  "summary": "The chapter that decides how comfortable a student is with mechanics. Almost every problem is solved the same way: draw the free-body diagram, then write F = ma along each axis.",
+  "topics": [
+   "Newton's three laws",
+   "Momentum and impulse",
+   "Free-body diagrams",
+   "Connected bodies and pulleys",
+   "Friction",
+   "Dynamics of circular motion, banking of roads"
+  ],
+  "formulas": [
+   [
+    "Second law",
+    "F = dp/dt = ma"
+   ],
+   [
+    "Impulse",
+    "J = FΔt = Δp"
+   ],
+   [
+    "Limiting friction",
+    "f<sub>max</sub> = μ<sub>s</sub>N"
+   ],
+   [
+    "Banked road without friction",
+    "v = √(rg tan θ)"
+   ]
+  ],
+  "slips": [
+   "Setting N = mg by habit. On an incline N = mg cos θ, and in a lift it changes with acceleration.",
+   "Putting friction at μN when the body is not about to slip. Static friction only matches the applied force."
+  ],
+  "exam": "Pulley, incline and friction problems appear in every JEE and NEET paper, and the free-body method is needed for the rest of mechanics."
+ },
+ {
+  "cls": 11,
+  "n": 5,
+  "slug": "work-energy-and-power",
+  "name": "Work, Energy and Power",
+  "summary": "Energy methods solve in two lines what force methods solve in ten. The work-energy theorem and conservation of mechanical energy are the two tools to master.",
+  "topics": [
+   "Work by constant and variable forces",
+   "Work-energy theorem",
+   "Conservative forces and potential energy",
+   "Conservation of mechanical energy",
+   "Power",
+   "Elastic and inelastic collisions"
+  ],
+  "formulas": [
+   [
+    "Work",
+    "W = Fs cos θ"
+   ],
+   [
+    "Work-energy theorem",
+    "W<sub>net</sub> = ΔK"
+   ],
+   [
+    "Spring potential energy",
+    "U = ½kx<sup>2</sup>"
+   ],
+   [
+    "Power",
+    "P = F · v"
+   ]
+  ],
+  "slips": [
+   "Applying conservation of mechanical energy when friction is present. Friction takes energy out.",
+   "Assuming kinetic energy is conserved in every collision. Momentum always is; kinetic energy only in elastic ones."
+  ],
+  "exam": "Collision problems, spring-block systems and vertical circular motion draw on this chapter in JEE and NEET."
+ },
+ {
+  "cls": 11,
+  "n": 6,
+  "slug": "system-of-particles-and-rotational-motion",
+  "name": "System of Particles and Rotational Motion",
+  "summary": "The longest chapter in Class 11 and the one most students fear. It becomes manageable once each rotational quantity is matched with its straight-line twin: torque with force, moment of inertia with mass.",
+  "topics": [
+   "Centre of mass",
+   "Torque and angular momentum",
+   "Equilibrium of a rigid body",
+   "Moment of inertia",
+   "Rotation about a fixed axis",
+   "Rolling motion"
+  ],
+  "formulas": [
+   [
+    "Torque",
+    "τ = r × F = Iα"
+   ],
+   [
+    "Angular momentum",
+    "L = Iω"
+   ],
+   [
+    "Rotational kinetic energy",
+    "K = ½Iω<sup>2</sup>"
+   ],
+   [
+    "Solid sphere about a diameter",
+    "I = (2/5)MR<sup>2</sup>"
+   ],
+   [
+    "Ring about its axis",
+    "I = MR<sup>2</sup>"
+   ],
+   [
+    "Rolling down an incline",
+    "a = g sin θ ÷ (1 + I/MR<sup>2</sup>)"
+   ]
+  ],
+  "slips": [
+   "Leaving out rotational kinetic energy for a rolling body. It has both translational and rotational parts.",
+   "Using a moment of inertia about the wrong axis. Check the axis before using a standard result."
+  ],
+  "exam": "Carries heavy weight in JEE Main and JEE Advanced, and gives NEET two or three questions most years."
+ },
+ {
+  "cls": 11,
+  "n": 7,
+  "slug": "gravitation",
+  "name": "Gravitation",
+  "summary": "From Kepler's laws to satellites. Most problems come down to one of two ideas: gravitational force supplies the centripetal force, or total energy is conserved.",
+  "topics": [
+   "Kepler's laws",
+   "Universal law of gravitation",
+   "Variation of g with height and depth",
+   "Gravitational potential energy",
+   "Escape speed",
+   "Satellites and orbital speed"
+  ],
+  "formulas": [
+   [
+    "Law of gravitation",
+    "F = G m<sub>1</sub>m<sub>2</sub> ÷ r<sup>2</sup>"
+   ],
+   [
+    "Surface gravity",
+    "g = GM ÷ R<sup>2</sup>"
+   ],
+   [
+    "Escape speed",
+    "v<sub>e</sub> = √(2GM/R)"
+   ],
+   [
+    "Orbital speed",
+    "v<sub>o</sub> = √(GM/r)"
+   ],
+   [
+    "Kepler's third law",
+    "T<sup>2</sup> ∝ r<sup>3</sup>"
+   ]
+  ],
+  "slips": [
+   "Using mgh for large heights. It works only near the surface; otherwise use U = −GMm/r.",
+   "Measuring orbital radius from the surface. It is measured from the Earth's centre: r = R + h."
+  ],
+  "exam": "A compact, formula-driven chapter that reliably gives one or two questions in both JEE Main and NEET."
+ },
+ {
+  "cls": 11,
+  "n": 8,
+  "slug": "mechanical-properties-of-solids",
+  "name": "Mechanical Properties of Solids",
+  "summary": "How solids stretch, compress and twist under force. A short chapter built around stress, strain and the three elastic moduli.",
+  "topics": [
+   "Stress and strain",
+   "Hooke's law",
+   "Stress-strain curve",
+   "Young's modulus, bulk modulus and shear modulus",
+   "Elastic potential energy"
+  ],
+  "formulas": [
+   [
+    "Young's modulus",
+    "Y = (F/A) ÷ (ΔL/L)"
+   ],
+   [
+    "Bulk modulus",
+    "B = −P ÷ (ΔV/V)"
+   ],
+   [
+    "Elastic energy per unit volume",
+    "u = ½ × stress × strain"
+   ]
+  ],
+  "slips": [
+   "Using the diameter as the radius when finding the cross-section area of a wire.",
+   "Forgetting that strain has no unit."
+  ],
+  "exam": "Usually one direct question in NEET and JEE Main, often on Young's modulus or the stress-strain graph."
+ },
+ {
+  "cls": 11,
+  "n": 9,
+  "slug": "mechanical-properties-of-fluids",
+  "name": "Mechanical Properties of Fluids",
+  "summary": "Pressure, flow, viscosity and surface tension. Bernoulli's equation is the centrepiece and is simply energy conservation written for a moving fluid.",
+  "topics": [
+   "Pressure and Pascal's law",
+   "Buoyancy",
+   "Equation of continuity",
+   "Bernoulli's principle",
+   "Viscosity, Stokes' law and terminal velocity",
+   "Surface tension and capillary rise"
+  ],
+  "formulas": [
+   [
+    "Pressure at depth",
+    "P = P<sub>0</sub> + ρgh"
+   ],
+   [
+    "Continuity",
+    "A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub>"
+   ],
+   [
+    "Bernoulli's equation",
+    "P + ½ρv<sup>2</sup> + ρgh = constant"
+   ],
+   [
+    "Stokes' law",
+    "F = 6πηrv"
+   ],
+   [
+    "Excess pressure in a liquid drop",
+    "ΔP = 2S ÷ r"
+   ]
+  ],
+  "slips": [
+   "Using 2S/r for a soap bubble. A bubble has two surfaces, so the excess pressure is 4S/r.",
+   "Applying Bernoulli's equation between two points that are not on the same streamline."
+  ],
+  "exam": "Two or three questions across JEE Main and NEET, spread over Bernoulli, viscosity and surface tension."
+ },
+ {
+  "cls": 11,
+  "n": 10,
+  "slug": "thermal-properties-of-matter",
+  "name": "Thermal Properties of Matter",
+  "summary": "Temperature, expansion, calorimetry and the three ways heat moves. Calorimetry problems reduce to one statement: heat lost equals heat gained.",
+  "topics": [
+   "Temperature scales",
+   "Thermal expansion",
+   "Specific heat and calorimetry",
+   "Latent heat and change of state",
+   "Conduction, convection and radiation",
+   "Newton's law of cooling"
+  ],
+  "formulas": [
+   [
+    "Linear expansion",
+    "ΔL = αLΔT"
+   ],
+   [
+    "Heat for a temperature change",
+    "Q = mcΔT"
+   ],
+   [
+    "Heat for a change of state",
+    "Q = mL"
+   ],
+   [
+    "Rate of conduction",
+    "H = kA(T<sub>1</sub> − T<sub>2</sub>) ÷ d"
+   ]
+  ],
+  "slips": [
+   "Leaving out latent heat when ice melts or water boils in a calorimetry problem.",
+   "Assuming γ = 3α and β = 2α for every material without checking that it expands equally in all directions."
+  ],
+  "exam": "Calorimetry and conduction through composite rods are the common exam problems."
+ },
+ {
+  "cls": 11,
+  "n": 11,
+  "slug": "thermodynamics",
+  "name": "Thermodynamics",
+  "summary": "The first law is energy conservation with heat included. The rest of the chapter applies it to four standard processes and to heat engines.",
+  "topics": [
+   "Zeroth law and thermal equilibrium",
+   "First law of thermodynamics",
+   "Isothermal, adiabatic, isobaric and isochoric processes",
+   "Second law",
+   "Heat engines and the Carnot cycle"
+  ],
+  "formulas": [
+   [
+    "First law",
+    "ΔQ = ΔU + ΔW"
+   ],
+   [
+    "Isothermal work",
+    "W = nRT ln(V<sub>2</sub>/V<sub>1</sub>)"
+   ],
+   [
+    "Adiabatic process",
+    "PV<sup>γ</sup> = constant"
+   ],
+   [
+    "Carnot efficiency",
+    "η = 1 − T<sub>2</sub>/T<sub>1</sub>"
+   ]
+  ],
+  "slips": [
+   "Using Celsius in the Carnot formula. Temperatures must be in kelvin.",
+   "Mixing sign conventions between physics and chemistry. In physics here, work done by the gas is positive."
+  ],
+  "exam": "P-V graph questions and Carnot engine numericals are near-certain in JEE Main and NEET."
+ },
+ {
+  "cls": 11,
+  "n": 12,
+  "slug": "kinetic-theory",
+  "name": "Kinetic Theory",
+  "summary": "Gas laws explained by molecules in motion. Pressure comes from collisions with the walls and temperature measures average kinetic energy.",
+  "topics": [
+   "Ideal gas equation",
+   "Pressure of an ideal gas",
+   "RMS speed",
+   "Degrees of freedom",
+   "Law of equipartition of energy",
+   "Specific heats of gases",
+   "Mean free path"
+  ],
+  "formulas": [
+   [
+    "Ideal gas equation",
+    "PV = nRT"
+   ],
+   [
+    "Pressure",
+    "P = ⅓ρv<sub>rms</sub><sup>2</sup>"
+   ],
+   [
+    "RMS speed",
+    "v<sub>rms</sub> = √(3RT/M)"
+   ],
+   [
+    "Average kinetic energy per molecule",
+    "E = (3/2)k<sub>B</sub>T"
+   ]
+  ],
+  "slips": [
+   "Putting molar mass in grams in the v<sub>rms</sub> formula. It must be in kg per mole.",
+   "Counting degrees of freedom wrongly: 3 for a monatomic gas, 5 for a diatomic gas at ordinary temperatures."
+  ],
+  "exam": "Short and scoring. One question on RMS speed or degrees of freedom is typical."
+ },
+ {
+  "cls": 11,
+  "n": 13,
+  "slug": "oscillations",
+  "name": "Oscillations",
+  "summary": "Simple harmonic motion is the most important kind of periodic motion. If the restoring force is proportional to displacement, everything else follows.",
+  "topics": [
+   "Periodic and oscillatory motion",
+   "Simple harmonic motion",
+   "Velocity and acceleration in SHM",
+   "Energy in SHM",
+   "Spring-mass system",
+   "Simple pendulum"
+  ],
+  "formulas": [
+   [
+    "Displacement",
+    "x = A sin(ωt + φ)"
+   ],
+   [
+    "Acceleration",
+    "a = −ω<sup>2</sup>x"
+   ],
+   [
+    "Spring-mass time period",
+    "T = 2π√(m/k)"
+   ],
+   [
+    "Simple pendulum",
+    "T = 2π√(L/g)"
+   ],
+   [
+    "Total energy",
+    "E = ½kA<sup>2</sup>"
+   ]
+  ],
+  "slips": [
+   "Thinking the time period of a spring-mass system depends on g. It does not.",
+   "Using the simple-pendulum formula for large swings. It holds only for small angles."
+  ],
+  "exam": "A favourite in both JEE and NEET: time-period problems, energy graphs and combinations of springs."
+ },
+ {
+  "cls": 11,
+  "n": 14,
+  "slug": "waves",
+  "name": "Waves",
+  "summary": "How disturbances travel through strings and air. Standing waves in strings and organ pipes account for most of the exam questions.",
+  "topics": [
+   "Transverse and longitudinal waves",
+   "The wave equation",
+   "Speed of waves on a string and in a gas",
+   "Superposition",
+   "Standing waves in strings and pipes",
+   "Beats"
+  ],
+  "formulas": [
+   [
+    "Wave speed",
+    "v = fλ"
+   ],
+   [
+    "Progressive wave",
+    "y = A sin(kx − ωt)"
+   ],
+   [
+    "Speed on a string",
+    "v = √(T/μ)"
+   ],
+   [
+    "String fixed at both ends",
+    "f<sub>n</sub> = nv ÷ 2L"
+   ],
+   [
+    "Beat frequency",
+    "f<sub>beat</sub> = |f<sub>1</sub> − f<sub>2</sub>|"
+   ]
+  ],
+  "slips": [
+   "Giving a closed organ pipe even harmonics. It has only odd ones.",
+   "Confusing particle speed with wave speed."
+  ],
+  "exam": "Organ pipe and string harmonics are asked nearly every year in JEE Main and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 1,
+  "slug": "electric-charges-and-fields",
+  "name": "Electric Charges and Fields",
+  "summary": "Class 12 opens with Coulomb's law and the idea of a field. Gauss's law then turns hard integrals into one-line answers whenever there is symmetry.",
+  "topics": [
+   "Electric charge and its properties",
+   "Coulomb's law",
+   "Superposition principle",
+   "Electric field and field lines",
+   "Electric dipole",
+   "Electric flux and Gauss's law"
+  ],
+  "formulas": [
+   [
+    "Coulomb's law",
+    "F = kq<sub>1</sub>q<sub>2</sub> ÷ r<sup>2</sup>,  k = 9 × 10<sup>9</sup> N m<sup>2</sup> C<sup>−2</sup>"
+   ],
+   [
+    "Electric field",
+    "E = F ÷ q"
+   ],
+   [
+    "Torque on a dipole",
+    "τ = pE sin θ"
+   ],
+   [
+    "Gauss's law",
+    "Φ = q<sub>enclosed</sub> ÷ ε<sub>0</sub>"
+   ],
+   [
+    "Field of an infinite line charge",
+    "E = λ ÷ 2πε<sub>0</sub>r"
+   ]
+  ],
+  "slips": [
+   "Adding fields as plain numbers. Field is a vector and must be added with direction.",
+   "Using Gauss's law to find the field when there is no symmetry. The law still holds, but it will not give E."
+  ],
+  "exam": "Gauss's law derivations are a board-exam staple, and dipole and field problems appear in JEE and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 2,
+  "slug": "electrostatic-potential-and-capacitance",
+  "name": "Electrostatic Potential and Capacitance",
+  "summary": "Potential is the energy view of electrostatics. The second half, on capacitors, is one of the most numerical-rich parts of Class 12.",
+  "topics": [
+   "Electric potential and potential difference",
+   "Potential due to a point charge and a dipole",
+   "Equipotential surfaces",
+   "Potential energy of a system of charges",
+   "Capacitors and capacitance",
+   "Dielectrics",
+   "Combinations of capacitors and energy stored"
+  ],
+  "formulas": [
+   [
+    "Potential of a point charge",
+    "V = kq ÷ r"
+   ],
+   [
+    "Capacitance",
+    "C = Q ÷ V"
+   ],
+   [
+    "Parallel-plate capacitor",
+    "C = ε<sub>0</sub>A ÷ d"
+   ],
+   [
+    "Series",
+    "1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub>"
+   ],
+   [
+    "Parallel",
+    "C = C<sub>1</sub> + C<sub>2</sub>"
+   ],
+   [
+    "Energy stored",
+    "U = ½CV<sup>2</sup>"
+   ]
+  ],
+  "slips": [
+   "Applying the resistor rules to capacitors. They are reversed: capacitors add directly in parallel.",
+   "Forgetting whether the battery stays connected when a dielectric is inserted. Connected means V is fixed; disconnected means Q is fixed."
+  ],
+  "exam": "Capacitor combinations and dielectric problems are heavily tested in boards, JEE and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 3,
+  "slug": "current-electricity",
+  "name": "Current Electricity",
+  "summary": "From drifting electrons to Kirchhoff's laws. Circuit problems here reward a fixed method more than any other chapter.",
+  "topics": [
+   "Drift velocity and current",
+   "Ohm's law and resistivity",
+   "Temperature dependence of resistance",
+   "EMF and internal resistance of a cell",
+   "Kirchhoff's laws",
+   "Wheatstone bridge"
+  ],
+  "formulas": [
+   [
+    "Current and drift velocity",
+    "I = neAv<sub>d</sub>"
+   ],
+   [
+    "Resistance",
+    "R = ρL ÷ A"
+   ],
+   [
+    "Terminal voltage",
+    "V = ε − Ir"
+   ],
+   [
+    "Power",
+    "P = VI = I<sup>2</sup>R"
+   ],
+   [
+    "Balanced Wheatstone bridge",
+    "P/Q = R/S"
+   ]
+  ],
+  "slips": [
+   "Changing loop direction or sign convention halfway through a Kirchhoff problem.",
+   "Forgetting that stretching a wire changes both its length and its area. Resistance goes up as the square of the stretch factor."
+  ],
+  "exam": "One of the highest-weight Class 12 chapters across boards, JEE Main and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 4,
+  "slug": "moving-charges-and-magnetism",
+  "name": "Moving Charges and Magnetism",
+  "summary": "Moving charges create magnetic fields and feel forces in them. Two laws produce the fields (Biot-Savart and Ampere); one force law does the rest.",
+  "topics": [
+   "Lorentz force",
+   "Motion of a charge in a magnetic field",
+   "Biot-Savart law",
+   "Ampere's circuital law",
+   "Solenoid",
+   "Force between parallel currents",
+   "Torque on a current loop and the moving-coil galvanometer"
+  ],
+  "formulas": [
+   [
+    "Magnetic force",
+    "F = qvB sin θ"
+   ],
+   [
+    "Radius of circular path",
+    "r = mv ÷ qB"
+   ],
+   [
+    "Long straight wire",
+    "B = μ<sub>0</sub>I ÷ 2πr"
+   ],
+   [
+    "Centre of a circular loop",
+    "B = μ<sub>0</sub>I ÷ 2R"
+   ],
+   [
+    "Inside a long solenoid",
+    "B = μ<sub>0</sub>nI"
+   ]
+  ],
+  "slips": [
+   "Expecting the magnetic force to speed a charge up. It is always perpendicular to velocity and does no work.",
+   "Using total turns N where turns per unit length n is needed in the solenoid formula."
+  ],
+  "exam": "Charged-particle paths and fields of standard current shapes are asked in every exam."
+ },
+ {
+  "cls": 12,
+  "n": 5,
+  "slug": "magnetism-and-matter",
+  "name": "Magnetism and Matter",
+  "summary": "A bar magnet treated as a magnetic dipole, and how different materials respond to a magnetic field.",
+  "topics": [
+   "Bar magnet and its field lines",
+   "Magnetic dipole in a uniform field",
+   "Gauss's law for magnetism",
+   "Magnetisation and magnetic intensity",
+   "Diamagnetic, paramagnetic and ferromagnetic materials"
+  ],
+  "formulas": [
+   [
+    "Torque on a magnetic dipole",
+    "τ = mB sin θ"
+   ],
+   [
+    "Potential energy",
+    "U = −mB cos θ"
+   ],
+   [
+    "Field inside a material",
+    "B = μ<sub>0</sub>(H + M)"
+   ],
+   [
+    "Susceptibility",
+    "χ = M ÷ H"
+   ]
+  ],
+  "slips": [
+   "Drawing magnetic field lines that start or end somewhere. They always form closed loops.",
+   "Mixing up the three material types. Diamagnets are weakly repelled; paramagnets weakly attracted; ferromagnets strongly attracted."
+  ],
+  "exam": "A short theory chapter, good for one quick question on material properties."
+ },
+ {
+  "cls": 12,
+  "n": 6,
+  "slug": "electromagnetic-induction",
+  "name": "Electromagnetic Induction",
+  "summary": "A changing magnetic flux produces an EMF. Faraday's law gives its size and Lenz's law its direction.",
+  "topics": [
+   "Magnetic flux",
+   "Faraday's laws",
+   "Lenz's law and energy conservation",
+   "Motional EMF",
+   "Self-inductance and mutual inductance",
+   "AC generator"
+  ],
+  "formulas": [
+   [
+    "Magnetic flux",
+    "Φ = BA cos θ"
+   ],
+   [
+    "Faraday's law",
+    "ε = −dΦ/dt"
+   ],
+   [
+    "Motional EMF",
+    "ε = Blv"
+   ],
+   [
+    "Self-induced EMF",
+    "ε = −L dI/dt"
+   ],
+   [
+    "Energy in an inductor",
+    "U = ½LI<sup>2</sup>"
+   ]
+  ],
+  "slips": [
+   "Getting the direction of induced current wrong. Lenz's law opposes the change in flux, not the flux itself.",
+   "Using the angle between B and the plane of the coil. θ is measured from the normal to the plane."
+  ],
+  "exam": "Lenz's law reasoning and motional-EMF numericals are standard in boards, JEE and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 7,
+  "slug": "alternating-current",
+  "name": "Alternating Current",
+  "summary": "Resistors, inductors and capacitors driven by an AC source. Phasor diagrams make the phase relationships visible, and resonance is the high-yield idea.",
+  "topics": [
+   "Peak and RMS values",
+   "AC through R, L and C",
+   "Phasors",
+   "Series LCR circuit",
+   "Resonance",
+   "Power and power factor",
+   "Transformer"
+  ],
+  "formulas": [
+   [
+    "RMS current",
+    "I<sub>rms</sub> = I<sub>0</sub> ÷ √2"
+   ],
+   [
+    "Reactances",
+    "X<sub>L</sub> = ωL,  X<sub>C</sub> = 1 ÷ ωC"
+   ],
+   [
+    "Impedance",
+    "Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>)"
+   ],
+   [
+    "Resonant frequency",
+    "ω<sub>0</sub> = 1 ÷ √(LC)"
+   ],
+   [
+    "Average power",
+    "P = V<sub>rms</sub>I<sub>rms</sub> cos φ"
+   ]
+  ],
+  "slips": [
+   "Adding the voltages across L, C and R as plain numbers. They are out of phase and add as phasors.",
+   "Forgetting that an ideal inductor or capacitor uses no average power."
+  ],
+  "exam": "LCR resonance and power-factor questions are frequent in JEE Main and NEET; the transformer is a board favourite."
+ },
+ {
+  "cls": 12,
+  "n": 8,
+  "slug": "electromagnetic-waves",
+  "name": "Electromagnetic Waves",
+  "summary": "Maxwell's displacement current completes the picture and predicts waves that travel at the speed of light. Mostly a theory chapter.",
+  "topics": [
+   "Displacement current",
+   "Nature and properties of electromagnetic waves",
+   "The electromagnetic spectrum and its uses"
+  ],
+  "formulas": [
+   [
+    "Speed in vacuum",
+    "c = 1 ÷ √(μ<sub>0</sub>ε<sub>0</sub>)"
+   ],
+   [
+    "Field amplitudes",
+    "c = E<sub>0</sub> ÷ B<sub>0</sub>"
+   ],
+   [
+    "Wave relation",
+    "c = fλ"
+   ],
+   [
+    "Displacement current",
+    "I<sub>d</sub> = ε<sub>0</sub> dΦ<sub>E</sub>/dt"
+   ]
+  ],
+  "slips": [
+   "Getting the order of the spectrum wrong. By increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays.",
+   "Saying E and B are out of step. In an electromagnetic wave they are in phase and perpendicular to each other."
+  ],
+  "exam": "Easy marks: one question on the spectrum or on the E and B relationship."
+ },
+ {
+  "cls": 12,
+  "n": 9,
+  "slug": "ray-optics-and-optical-instruments",
+  "name": "Ray Optics and Optical Instruments",
+  "summary": "Mirrors, refraction, lenses, prisms and instruments. A long chapter, but one sign convention carries through all of it.",
+  "topics": [
+   "Reflection by spherical mirrors",
+   "Refraction and total internal reflection",
+   "Refraction at spherical surfaces",
+   "Lenses and the lens maker's formula",
+   "Prism",
+   "Microscope and telescope"
+  ],
+  "formulas": [
+   [
+    "Mirror formula",
+    "1/v + 1/u = 1/f"
+   ],
+   [
+    "Snell's law",
+    "n<sub>1</sub> sin i = n<sub>2</sub> sin r"
+   ],
+   [
+    "Critical angle",
+    "sin i<sub>c</sub> = 1 ÷ n"
+   ],
+   [
+    "Lens maker's formula",
+    "1/f = (n − 1)(1/R<sub>1</sub> − 1/R<sub>2</sub>)"
+   ],
+   [
+    "Thin lens formula",
+    "1/v − 1/u = 1/f"
+   ],
+   [
+    "Lenses in contact",
+    "P = P<sub>1</sub> + P<sub>2</sub>"
+   ]
+  ],
+  "slips": [
+   "Applying total internal reflection when light goes from rarer to denser. It happens only from denser to rarer.",
+   "Sign errors on R<sub>1</sub> and R<sub>2</sub> in the lens maker's formula."
+  ],
+  "exam": "High weight everywhere: lens and prism numericals for JEE and NEET, instrument derivations for boards."
+ },
+ {
+  "cls": 12,
+  "n": 10,
+  "slug": "wave-optics",
+  "name": "Wave Optics",
+  "summary": "Light as a wave. Interference in Young's double-slit experiment is the core, with diffraction and polarisation alongside.",
+  "topics": [
+   "Huygens' principle",
+   "Interference and coherent sources",
+   "Young's double-slit experiment",
+   "Diffraction at a single slit",
+   "Polarisation"
+  ],
+  "formulas": [
+   [
+    "Fringe width",
+    "β = λD ÷ d"
+   ],
+   [
+    "Bright fringe",
+    "path difference = nλ"
+   ],
+   [
+    "Dark fringe",
+    "path difference = (n + ½)λ"
+   ],
+   [
+    "Single-slit minima",
+    "a sin θ = nλ"
+   ],
+   [
+    "Malus's law",
+    "I = I<sub>0</sub> cos<sup>2</sup>θ"
+   ]
+  ],
+  "slips": [
+   "Mixing up the conditions: in single-slit diffraction a sin θ = nλ gives minima, not maxima.",
+   "Forgetting that fringe width shrinks when the whole apparatus is put in water, because the wavelength shrinks."
+  ],
+  "exam": "Young's double-slit numericals are among the most predictable questions in JEE Main and NEET."
+ },
+ {
+  "cls": 12,
+  "n": 11,
+  "slug": "dual-nature-of-radiation-and-matter",
+  "name": "Dual Nature of Radiation and Matter",
+  "summary": "Light behaves like particles in the photoelectric effect, and particles behave like waves. Two equations carry the chapter.",
+  "topics": [
+   "Photoelectric effect and its laws",
+   "Einstein's photoelectric equation",
+   "Photons",
+   "Wave nature of matter and de Broglie wavelength"
+  ],
+  "formulas": [
+   [
+    "Photon energy",
+    "E = hf = hc ÷ λ"
+   ],
+   [
+    "Einstein's equation",
+    "K<sub>max</sub> = hf − φ<sub>0</sub>"
+   ],
+   [
+    "Stopping potential",
+    "eV<sub>0</sub> = K<sub>max</sub>"
+   ],
+   [
+    "de Broglie wavelength",
+    "λ = h ÷ p = h ÷ √(2mK)"
+   ],
+   [
+    "Electron through V volts",
+    "λ ≈ 1.227 ÷ √V nm"
+   ]
+  ],
+  "slips": [
+   "Believing brighter light gives faster electrons. Intensity changes the number of electrons; frequency sets their maximum energy.",
+   "Mixing joules and electron-volts in the same equation."
+  ],
+  "exam": "Graph-based photoelectric questions and de Broglie numericals are dependable marks in every exam."
+ },
+ {
+  "cls": 12,
+  "n": 12,
+  "slug": "atoms",
+  "name": "Atoms",
+  "summary": "Rutherford's nuclear model, then Bohr's model of hydrogen with its fixed orbits and energy levels.",
+  "topics": [
+   "Alpha-particle scattering and Rutherford's model",
+   "Bohr's postulates",
+   "Radius and energy of Bohr orbits",
+   "Line spectra of hydrogen"
+  ],
+  "formulas": [
+   [
+    "Orbit radius",
+    "r<sub>n</sub> = 0.529 n<sup>2</sup> Å"
+   ],
+   [
+    "Energy level",
+    "E<sub>n</sub> = −13.6 ÷ n<sup>2</sup> eV"
+   ],
+   [
+    "Angular momentum",
+    "L = nh ÷ 2π"
+   ],
+   [
+    "Photon emitted",
+    "hf = E<sub>i</sub> − E<sub>f</sub>"
+   ],
+   [
+    "Spectral lines",
+    "1/λ = R(1/n<sub>1</sub><sup>2</sup> − 1/n<sub>2</sub><sup>2</sup>)"
+   ]
+  ],
+  "slips": [
+   "Dropping the minus sign on energy levels. A more negative energy means a more tightly bound electron.",
+   "Mixing up the series: Lyman ends at n = 1 (ultraviolet), Balmer at n = 2 (visible)."
+  ],
+  "exam": "Bohr-model numericals are short, formula-based and asked almost every year."
+ },
+ {
+  "cls": 12,
+  "n": 13,
+  "slug": "nuclei",
+  "name": "Nuclei",
+  "summary": "What holds a nucleus together and where nuclear energy comes from. Binding energy per nucleon explains both fission and fusion.",
+  "topics": [
+   "Composition and size of the nucleus",
+   "Mass defect and binding energy",
+   "Binding energy per nucleon curve",
+   "Nuclear force",
+   "Fission and fusion"
+  ],
+  "formulas": [
+   [
+    "Nuclear radius",
+    "R = R<sub>0</sub>A<sup>1/3</sup>,  R<sub>0</sub> ≈ 1.2 fm"
+   ],
+   [
+    "Mass defect",
+    "Δm = [Zm<sub>p</sub> + (A − Z)m<sub>n</sub>] − M"
+   ],
+   [
+    "Binding energy",
+    "E<sub>b</sub> = Δm c<sup>2</sup>"
+   ],
+   [
+    "Mass-energy conversion",
+    "1 u = 931.5 MeV"
+   ]
+  ],
+  "slips": [
+   "Comparing stability using total binding energy. Use binding energy per nucleon.",
+   "Thinking nuclear density depends on mass number. It is roughly the same for all nuclei."
+  ],
+  "exam": "Binding-energy calculations and questions from the binding-energy curve are the usual pattern."
+ },
+ {
+  "cls": 12,
+  "n": 14,
+  "slug": "semiconductor-electronics",
+  "name": "Semiconductor Electronics",
+  "summary": "Energy bands, doping, and the p-n junction. The diode as a rectifier is the main application.",
+  "topics": [
+   "Energy bands in conductors, semiconductors and insulators",
+   "Intrinsic and extrinsic semiconductors",
+   "p-n junction formation",
+   "Diode characteristics in forward and reverse bias",
+   "Half-wave and full-wave rectifiers",
+   "Zener diode and logic gates (needed for JEE and NEET)"
+  ],
+  "formulas": [
+   [
+    "Mass-action law",
+    "n<sub>e</sub>n<sub>h</sub> = n<sub>i</sub><sup>2</sup>"
+   ],
+   [
+    "Half-wave rectifier",
+    "output frequency = input frequency"
+   ],
+   [
+    "Full-wave rectifier",
+    "output frequency = 2 × input frequency"
+   ]
+  ],
+  "slips": [
+   "Calling an n-type semiconductor negatively charged. It is electrically neutral; it just has more free electrons.",
+   "Reversing the bias: forward bias connects the p-side to the positive terminal."
+  ],
+  "exam": "Among the easiest marks in Class 12: diode circuits, rectifiers and logic gates."
+ }
+]

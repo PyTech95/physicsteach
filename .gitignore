@@ -1,6 +1,16 @@
-preview/
+# Python
 __pycache__/
 *.pyc
-.DS_Store
-backend/data/
+.venv/
+.pytest_cache/
+
+# Secrets and local settings: never commit these
 .env
+.env.local
+
+# Built website (made by deploy/publish.sh)
+releases/
+live
+live.new
+
+.DS_Store

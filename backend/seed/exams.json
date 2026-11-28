@@ -1,0 +1,90 @@
+[
+ {
+  "slug": "kcet-physics",
+  "name": "KCET",
+  "full": "Karnataka Common Entrance Test",
+  "kind": "entrance",
+  "classes": [
+   11,
+   12
+  ],
+  "one": "PUC physics for the Karnataka engineering entrance, practised at exam speed.",
+  "blurb": "KCET is the Karnataka entrance test for state engineering seats, set on the I and II PUC syllabus. There is no negative marking, so the paper rewards quick recall of formulas and steady accuracy across every question. Many students write COMEDK for private colleges too.",
+  "angle": "KCET physics is the PUC textbook at speed, with no penalty for attempting every question."
+ },
+ {
+  "slug": "mht-cet-physics",
+  "name": "MHT-CET",
+  "full": "Maharashtra Common Entrance Test",
+  "kind": "entrance",
+  "classes": [
+   11,
+   12
+  ],
+  "one": "Physics for Maharashtra's state engineering entrance, practised at exam speed.",
+  "blurb": "MHT-CET is Maharashtra's entrance test for state engineering and pharmacy colleges. It has no negative marking and leans mostly on the Class 12 state-board syllabus, with a smaller share from Class 11, so speed and accuracy on textbook-level questions decide the score.",
+  "angle": "Most questions are one-step or two-step problems. The work is in doing them fast and without slips."
+ },
+ {
+  "slug": "cuet-physics",
+  "name": "CUET",
+  "full": "Common University Entrance Test (UG)",
+  "kind": "entrance",
+  "classes": [
+   12
+  ],
+  "one": "Class 12 NCERT physics for the central universities entrance test.",
+  "blurb": "CUET (UG) is the common entrance test for central universities, including Delhi University. The physics paper is set from the Class 12 NCERT syllabus, so it rewards a thorough reading of the textbook and quick, accurate MCQ solving.",
+  "angle": "A student who knows NCERT Class 12 line by line and has practised timed MCQs is well placed."
+ },
+ {
+  "slug": "eapcet-physics",
+  "name": "TG EAPCET",
+  "full": "Telangana Engineering, Agriculture and Pharmacy Common Entrance Test",
+  "kind": "entrance",
+  "classes": [
+   11,
+   12
+  ],
+  "one": "Intermediate physics for the Telangana engineering entrance, practised at exam speed.",
+  "blurb": "TG EAPCET is Telangana's entrance test for engineering, agriculture and pharmacy seats, based on the two-year Intermediate syllabus. It is a speed paper with no negative marking: many questions, little time.",
+  "angle": "Formula recall and quick calculation matter more here than long derivations."
+ },
+ {
+  "slug": "tn-board-physics",
+  "name": "TN Board",
+  "full": "Tamil Nadu State Board +2 physics",
+  "kind": "board",
+  "classes": [
+   12
+  ],
+  "one": "+2 board physics, which feeds straight into the TNEA engineering cut-off.",
+  "blurb": "Tamil Nadu fills its state engineering seats through TNEA counselling on +2 marks, with no separate entrance test. Physics counts for 50 of the 200 cut-off marks, so a high board score in physics directly lifts the cut-off.",
+  "angle": "Textbook-exact answers and the book-back problems are worth drilling until they are automatic."
+ },
+ {
+  "slug": "wbjee-physics",
+  "name": "WBJEE",
+  "full": "West Bengal Joint Entrance Examination",
+  "kind": "entrance",
+  "classes": [
+   11,
+   12
+  ],
+  "one": "Physics for the West Bengal engineering entrance, from quick questions to multiple-correct ones.",
+  "blurb": "WBJEE is West Bengal's engineering entrance test. Its physics questions range from quick one-mark problems to multiple-correct questions, so the paper asks for both speed and depth.",
+  "angle": "The multiple-correct questions punish half-understood concepts, so the theory has to be clean."
+ },
+ {
+  "slug": "gujcet-physics",
+  "name": "GUJCET",
+  "full": "Gujarat Common Entrance Test",
+  "kind": "entrance",
+  "classes": [
+   12
+  ],
+  "one": "Class 12 physics for the Gujarat entrance test and the board exam together.",
+  "blurb": "GUJCET is Gujarat's entrance test for state engineering and pharmacy colleges, set on the Class 12 syllabus. Merit is drawn from the GUJCET score together with board marks, so one round of solid Class 12 preparation serves both.",
+  "angle": "Because board marks count too, written answers and MCQ speed are practised side by side."
+ }
+]
