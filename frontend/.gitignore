@@ -1,0 +1,6 @@
+node_modules/
+.next/
+out/
+src/data/site-data.json
+.env.local
+next-env.d.ts

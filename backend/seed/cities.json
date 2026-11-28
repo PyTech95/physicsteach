@@ -1,0 +1,1001 @@
+[
+ {
+  "slug": "bangalore",
+  "order": 0,
+  "name": "Bangalore",
+  "aka": "Bengaluru",
+  "state": "Karnataka",
+  "focus": true,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Karnataka PUC, CBSE and ISC",
+  "study": "Bangalore's Class 11 and 12 students are split between PU colleges, which follow the Karnataka PUC syllabus, and CBSE or ISC schools. Engineering aspirants usually write KCET and COMEDK along with JEE Main.",
+  "online": "Bangalore traffic can turn a five-kilometre trip to tuition into an hour. A live online class removes that trip altogether.",
+  "exam": "kcet-physics",
+  "zones": [
+   {
+    "name": "South Bangalore",
+    "inp": "",
+    "blurb": "the older residential south, home to many of the city's long-established PU colleges",
+    "areas": [
+     "Jayanagar",
+     "JP Nagar",
+     "Banashankari",
+     "Basavanagudi",
+     "BTM Layout",
+     "Kumaraswamy Layout",
+     "Padmanabhanagar",
+     "Uttarahalli",
+     "Bannerghatta Road",
+     "Arekere",
+     "Hulimavu",
+     "Kanakapura Road",
+     "Girinagar",
+     "Chamarajpet",
+     "Wilson Garden"
+    ]
+   },
+   {
+    "name": "South-East Bangalore",
+    "inp": "",
+    "blurb": "the Koramangala, HSR Layout and Sarjapur Road belt, close to the Outer Ring Road tech parks",
+    "areas": [
+     "Koramangala",
+     "HSR Layout",
+     "Bellandur",
+     "Sarjapur Road",
+     "Electronic City",
+     "Bommanahalli",
+     "Begur"
+    ]
+   },
+   {
+    "name": "East Bangalore",
+    "inp": "",
+    "blurb": "the Indiranagar, Marathahalli and Whitefield side, built up around the eastern tech corridors",
+    "areas": [
+     "Indiranagar",
+     "Whitefield",
+     "Marathahalli",
+     "Brookefield",
+     "Kadugodi",
+     "Varthur",
+     "Hoodi",
+     "Mahadevapura",
+     "KR Puram",
+     "CV Raman Nagar",
+     "Domlur",
+     "Old Airport Road",
+     "Kaggadasapura",
+     "Ramamurthy Nagar"
+    ]
+   },
+   {
+    "name": "North Bangalore",
+    "inp": "",
+    "blurb": "the Hebbal and Yelahanka side, on the way to the airport",
+    "areas": [
+     "Hebbal",
+     "Yelahanka",
+     "RT Nagar",
+     "Sahakara Nagar",
+     "Vidyaranyapura",
+     "Sanjaynagar",
+     "Sadashivanagar",
+     "Hennur",
+     "Thanisandra",
+     "Kalyan Nagar",
+     "HRBR Layout",
+     "Banaswadi",
+     "Kammanahalli",
+     "Jakkur"
+    ]
+   },
+   {
+    "name": "West Bangalore",
+    "inp": "",
+    "blurb": "the Rajajinagar, Malleshwaram and Vijayanagar side, one of the city's traditional education belts",
+    "areas": [
+     "Rajajinagar",
+     "Malleshwaram",
+     "Vijayanagar",
+     "Basaveshwaranagar",
+     "Nagarbhavi",
+     "Yeshwanthpur",
+     "Jalahalli",
+     "Kengeri",
+     "Rajarajeshwari Nagar",
+     "Mahalakshmi Layout"
+    ]
+   },
+   {
+    "name": "Central Bangalore",
+    "inp": "",
+    "blurb": "the old Cantonment and the city centre",
+    "areas": [
+     "Shivajinagar",
+     "Richmond Town",
+     "Frazer Town",
+     "Cox Town",
+     "Ulsoor",
+     "Shanti Nagar"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pune",
+  "order": 1,
+  "name": "Pune",
+  "aka": "",
+  "state": "Maharashtra",
+  "focus": true,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Maharashtra State Board (HSC), CBSE and ISC",
+  "study": "Pune students typically move to a junior college after Class 10 and follow the Maharashtra State Board HSC syllabus, though the city also has many CBSE schools. MHT-CET and JEE Main are the two exams most engineering aspirants here prepare for together.",
+  "online": "Pune's coaching classes cluster in a few parts of the city. A live online class takes the travel out of the timetable wherever the student lives.",
+  "exam": "mht-cet-physics",
+  "zones": [
+   {
+    "name": "West Pune",
+    "inp": "",
+    "blurb": "the Kothrud, Baner and Aundh side of the city",
+    "areas": [
+     "Kothrud",
+     "Karve Nagar",
+     "Warje",
+     "Bavdhan",
+     "Pashan",
+     "Baner",
+     "Balewadi",
+     "Aundh",
+     "Sus",
+     "Erandwane"
+    ]
+   },
+   {
+    "name": "Pimpri-Chinchwad and Hinjewadi",
+    "inp": "",
+    "blurb": "the twin city and the IT belt around Wakad and Hinjewadi",
+    "areas": [
+     "Wakad",
+     "Hinjewadi",
+     "Pimple Saudagar",
+     "Pimple Nilakh",
+     "Pimple Gurav",
+     "Pimpri",
+     "Chinchwad",
+     "Nigdi",
+     "Akurdi",
+     "Ravet",
+     "Bhosari",
+     "Moshi",
+     "Sangvi",
+     "Tathawade",
+     "Punawale",
+     "Thergaon"
+    ]
+   },
+   {
+    "name": "East Pune",
+    "inp": "",
+    "blurb": "the Viman Nagar and Kharadi side, near the airport and the eastern IT parks",
+    "areas": [
+     "Viman Nagar",
+     "Kalyani Nagar",
+     "Koregaon Park",
+     "Kharadi",
+     "Wagholi",
+     "Yerwada",
+     "Vishrantwadi",
+     "Dhanori",
+     "Lohegaon",
+     "Mundhwa",
+     "Tingre Nagar"
+    ]
+   },
+   {
+    "name": "South Pune",
+    "inp": "",
+    "blurb": "the Hadapsar, Kondhwa, Katraj and Sinhagad Road side",
+    "areas": [
+     "Hadapsar",
+     "Magarpatta",
+     "Wanowrie",
+     "Kondhwa",
+     "NIBM Road",
+     "Undri",
+     "Katraj",
+     "Dhankawadi",
+     "Bibwewadi",
+     "Sahakar Nagar",
+     "Sinhagad Road",
+     "Dhayari",
+     "Ambegaon",
+     "Narhe",
+     "Fatima Nagar"
+    ]
+   },
+   {
+    "name": "Central Pune",
+    "inp": "",
+    "blurb": "the old city and the areas around Shivajinagar, Deccan and Camp",
+    "areas": [
+     "Shivajinagar",
+     "Deccan Gymkhana",
+     "Sadashiv Peth",
+     "Swargate",
+     "Camp",
+     "Model Colony",
+     "Khadki",
+     "Bopodi"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mumbai",
+  "order": 2,
+  "name": "Mumbai",
+  "aka": "",
+  "state": "Maharashtra",
+  "focus": true,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Maharashtra State Board (HSC), CBSE and ISC",
+  "study": "In Mumbai, Classes 11 and 12 usually mean junior college (FYJC and SYJC) under the Maharashtra State Board, with CBSE and ISC schools alongside. Engineering aspirants typically write MHT-CET as well as JEE Main.",
+  "online": "With train and road commutes eating into the evening, a live class at home gives a Mumbai student back an hour or two of study time.",
+  "exam": "mht-cet-physics",
+  "zones": [
+   {
+    "name": "South Mumbai",
+    "inp": "",
+    "blurb": "the island city, from Colaba up to Dadar, Sion and Wadala",
+    "areas": [
+     "Colaba",
+     "Cuffe Parade",
+     "Churchgate",
+     "Marine Lines",
+     "Charni Road",
+     "Girgaon",
+     "Malabar Hill",
+     "Breach Candy",
+     "Peddar Road",
+     "Tardeo",
+     "Grant Road",
+     "Mumbai Central",
+     "Byculla",
+     "Worli",
+     "Lower Parel",
+     "Parel",
+     "Sewri",
+     "Prabhadevi",
+     "Dadar",
+     "Matunga",
+     "Mahim",
+     "Sion",
+     "Wadala"
+    ]
+   },
+   {
+    "name": "Western Suburbs",
+    "inp": "the Western Suburbs",
+    "blurb": "the Western line suburbs, from Bandra up to Dahisar",
+    "areas": [
+     "Bandra",
+     "Khar",
+     "Santacruz",
+     "Kalina",
+     "Vile Parle",
+     "Juhu",
+     "Andheri East",
+     "Andheri West",
+     "Versova",
+     "Lokhandwala",
+     "Oshiwara",
+     "Jogeshwari",
+     "Goregaon",
+     "Malad",
+     "Kandivali",
+     "Borivali",
+     "Dahisar"
+    ]
+   },
+   {
+    "name": "Central and Eastern Suburbs",
+    "inp": "the Central and Eastern Suburbs",
+    "blurb": "the Central and Harbour line suburbs, from Kurla to Mulund and Chembur",
+    "areas": [
+     "Kurla",
+     "Ghatkopar",
+     "Vidyavihar",
+     "Vikhroli",
+     "Kanjurmarg",
+     "Bhandup",
+     "Mulund",
+     "Powai",
+     "Chandivali",
+     "Sakinaka",
+     "Marol",
+     "Chembur",
+     "Govandi",
+     "Deonar",
+     "Mankhurd"
+    ]
+   },
+   {
+    "name": "Mira-Bhayandar and Vasai-Virar",
+    "inp": "",
+    "blurb": "the towns just north of the city limits on the Western line",
+    "areas": [
+     "Mira Road",
+     "Bhayandar",
+     "Vasai",
+     "Nalasopara",
+     "Virar"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "delhi",
+  "order": 3,
+  "name": "Delhi",
+  "aka": "New Delhi",
+  "state": "Delhi",
+  "focus": true,
+  "enabled": true,
+  "builtin": true,
+  "boards": "CBSE, with ISC in some schools",
+  "study": "Delhi is largely a CBSE city: most students in Classes 9 to 12 follow NCERT, and many in Classes 11 and 12 prepare for JEE or NEET alongside school. Delhi University admits through CUET, where the physics paper is drawn from the Class 12 NCERT syllabus.",
+  "online": "A class that starts on a laptop at home saves the metro ride to a coaching centre on the other side of the city.",
+  "exam": "cuet-physics",
+  "zones": [
+   {
+    "name": "South Delhi",
+    "inp": "",
+    "blurb": "the belt from Saket and Hauz Khas to Kalkaji, with the Kalu Sarai coaching hub in the middle",
+    "areas": [
+     "Saket",
+     "Malviya Nagar",
+     "Hauz Khas",
+     "Green Park",
+     "Greater Kailash",
+     "Kalkaji",
+     "Chittaranjan Park",
+     "Lajpat Nagar",
+     "Defence Colony",
+     "South Extension",
+     "Vasant Kunj",
+     "Vasant Vihar",
+     "RK Puram",
+     "Munirka",
+     "Safdarjung Enclave",
+     "Kalu Sarai",
+     "Mehrauli",
+     "Chhatarpur",
+     "Sarita Vihar",
+     "Jasola",
+     "New Friends Colony",
+     "East of Kailash",
+     "Govindpuri"
+    ]
+   },
+   {
+    "name": "West Delhi",
+    "inp": "",
+    "blurb": "the Janakpuri, Rajouri Garden and Punjabi Bagh side",
+    "areas": [
+     "Janakpuri",
+     "Vikaspuri",
+     "Tilak Nagar",
+     "Rajouri Garden",
+     "Punjabi Bagh",
+     "Paschim Vihar",
+     "Uttam Nagar",
+     "Kirti Nagar",
+     "Moti Nagar",
+     "Patel Nagar",
+     "Hari Nagar",
+     "Naraina"
+    ]
+   },
+   {
+    "name": "South West Delhi",
+    "inp": "",
+    "blurb": "the Dwarka sub-city and the neighbourhoods around it",
+    "areas": [
+     "Dwarka",
+     "Najafgarh",
+     "Palam",
+     "Delhi Cantt"
+    ]
+   },
+   {
+    "name": "North Delhi",
+    "inp": "",
+    "blurb": "the stretch from the Delhi University north campus out to Rohini and Pitampura",
+    "areas": [
+     "Rohini",
+     "Pitampura",
+     "Shalimar Bagh",
+     "Ashok Vihar",
+     "Model Town",
+     "Mukherjee Nagar",
+     "GTB Nagar",
+     "Kamla Nagar",
+     "Civil Lines",
+     "Burari",
+     "Narela"
+    ]
+   },
+   {
+    "name": "Central Delhi",
+    "inp": "",
+    "blurb": "the Karol Bagh and Rajendra Nagar side, close to the centre of the city",
+    "areas": [
+     "Karol Bagh",
+     "Rajendra Nagar",
+     "Connaught Place",
+     "Daryaganj"
+    ]
+   },
+   {
+    "name": "East Delhi",
+    "inp": "",
+    "blurb": "the trans-Yamuna side, from Mayur Vihar to Shahdara",
+    "areas": [
+     "Mayur Vihar",
+     "Patparganj",
+     "Preet Vihar",
+     "Laxmi Nagar",
+     "Vivek Vihar",
+     "Anand Vihar",
+     "Krishna Nagar",
+     "Shahdara",
+     "Dilshad Garden",
+     "Yamuna Vihar",
+     "Vasundhara Enclave",
+     "IP Extension"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hyderabad",
+  "order": 4,
+  "name": "Hyderabad",
+  "aka": "",
+  "state": "Telangana",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Telangana Intermediate, CBSE and ISC",
+  "study": "Hyderabad's Class 11 and 12 students mostly study Intermediate at junior colleges under the Telangana board, and the city has a long habit of starting JEE and NEET preparation early. TG EAPCET, earlier called EAMCET, is the state entrance for engineering.",
+  "online": "From Kukatpally to LB Nagar is a long ride. Online, every student in Hyderabad sits in the same front row.",
+  "exam": "eapcet-physics",
+  "zones": [
+   {
+    "name": "West Hyderabad",
+    "inp": "",
+    "blurb": "the IT corridor around Hitech City and Gachibowli, with Kukatpally and Miyapur beyond it",
+    "areas": [
+     "Gachibowli",
+     "Madhapur",
+     "Kondapur",
+     "Hitech City",
+     "Kukatpally",
+     "Miyapur",
+     "Manikonda",
+     "Nallagandla",
+     "Chandanagar",
+     "Nizampet"
+    ]
+   },
+   {
+    "name": "Central Hyderabad",
+    "inp": "",
+    "blurb": "the Banjara Hills, Ameerpet and Himayatnagar core",
+    "areas": [
+     "Banjara Hills",
+     "Jubilee Hills",
+     "Ameerpet",
+     "SR Nagar",
+     "Begumpet",
+     "Himayatnagar",
+     "Narayanguda"
+    ]
+   },
+   {
+    "name": "Secunderabad and North Hyderabad",
+    "inp": "",
+    "blurb": "the twin city and the neighbourhoods north of it",
+    "areas": [
+     "Secunderabad",
+     "Tarnaka",
+     "Malkajgiri",
+     "Alwal",
+     "Kompally",
+     "Bowenpally"
+    ]
+   },
+   {
+    "name": "East and South Hyderabad",
+    "inp": "",
+    "blurb": "the Dilsukhnagar, LB Nagar and Uppal side, and Mehdipatnam to the south-west",
+    "areas": [
+     "Dilsukhnagar",
+     "LB Nagar",
+     "Uppal",
+     "Habsiguda",
+     "Attapur",
+     "Mehdipatnam",
+     "Tolichowki"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "chennai",
+  "order": 5,
+  "name": "Chennai",
+  "aka": "",
+  "state": "Tamil Nadu",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Tamil Nadu State Board, CBSE and ISC",
+  "study": "Chennai students follow either the Tamil Nadu State Board (+1 and +2) or CBSE. State engineering seats are filled through TNEA counselling on Class 12 marks instead of an entrance test, so board physics carries real weight here.",
+  "online": "Whether home is on OMR or in Anna Nagar, the class starts at the same time and nobody spends the evening on the road.",
+  "exam": "tn-board-physics",
+  "zones": [
+   {
+    "name": "South Chennai",
+    "inp": "",
+    "blurb": "the stretch from Adyar down the OMR and GST Road corridors",
+    "areas": [
+     "Adyar",
+     "Besant Nagar",
+     "Thiruvanmiyur",
+     "Velachery",
+     "Guindy",
+     "Tambaram",
+     "Chromepet",
+     "Pallavaram",
+     "Medavakkam",
+     "Sholinganallur",
+     "Perungudi",
+     "Nanganallur",
+     "Madipakkam"
+    ]
+   },
+   {
+    "name": "Central Chennai",
+    "inp": "",
+    "blurb": "the T Nagar, Mylapore and Nungambakkam core",
+    "areas": [
+     "T Nagar",
+     "Mylapore",
+     "Nungambakkam",
+     "Kodambakkam",
+     "Alwarpet",
+     "Egmore",
+     "Kilpauk",
+     "Ashok Nagar",
+     "KK Nagar",
+     "Saidapet"
+    ]
+   },
+   {
+    "name": "West and North Chennai",
+    "inp": "",
+    "blurb": "the Anna Nagar, Porur and Ambattur side, and Perambur to the north",
+    "areas": [
+     "Anna Nagar",
+     "Mogappair",
+     "Porur",
+     "Valasaravakkam",
+     "Vadapalani",
+     "Ambattur",
+     "Perambur",
+     "Kolathur"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kolkata",
+  "order": 6,
+  "name": "Kolkata",
+  "aka": "",
+  "state": "West Bengal",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "West Bengal Higher Secondary, CBSE and ISC",
+  "study": "Kolkata has a strong mix of West Bengal board, CBSE and ISC schools. For state engineering colleges such as Jadavpur University, students write WBJEE in addition to JEE Main.",
+  "online": "A live online class means a student in Behala and a student in Salt Lake get the same teacher without either crossing the city.",
+  "exam": "wbjee-physics",
+  "zones": [
+   {
+    "name": "South Kolkata",
+    "inp": "",
+    "blurb": "the stretch from Ballygunge and Bhowanipore down to Jadavpur, Garia and Behala",
+    "areas": [
+     "Ballygunge",
+     "Gariahat",
+     "Jadavpur",
+     "Tollygunge",
+     "Behala",
+     "New Alipore",
+     "Alipore",
+     "Bhowanipore",
+     "Kalighat",
+     "Garia",
+     "Santoshpur",
+     "Kasba",
+     "Dhakuria",
+     "Lake Gardens",
+     "Park Circus"
+    ]
+   },
+   {
+    "name": "North Kolkata",
+    "inp": "",
+    "blurb": "the older north of the city, out to Dum Dum and Baranagar",
+    "areas": [
+     "Shyambazar",
+     "Dum Dum",
+     "Baranagar",
+     "Ultadanga",
+     "Maniktala",
+     "Lake Town"
+    ]
+   },
+   {
+    "name": "East Kolkata",
+    "inp": "",
+    "blurb": "the Salt Lake, New Town and EM Bypass side",
+    "areas": [
+     "Salt Lake",
+     "New Town",
+     "Rajarhat",
+     "Kankurgachi",
+     "Beliaghata"
+    ]
+   },
+   {
+    "name": "Howrah",
+    "inp": "",
+    "blurb": "across the Hooghly from the city",
+    "areas": [
+     "Howrah",
+     "Shibpur"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ahmedabad",
+  "order": 7,
+  "name": "Ahmedabad",
+  "aka": "",
+  "state": "Gujarat",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Gujarat Board (GSEB) and CBSE",
+  "study": "Ahmedabad students study under the Gujarat board or CBSE. State engineering and pharmacy admissions use GUJCET together with Class 12 board results, and JEE and NEET aspirants prepare for those alongside.",
+  "online": "From Bopal to Maninagar is most of the city. Online, the class comes to the student.",
+  "exam": "gujcet-physics",
+  "zones": [
+   {
+    "name": "West Ahmedabad",
+    "inp": "",
+    "blurb": "the newer city west of the Sabarmati, from Navrangpura to SG Highway and Bopal",
+    "areas": [
+     "Satellite",
+     "Bodakdev",
+     "Vastrapur",
+     "Thaltej",
+     "Prahlad Nagar",
+     "SG Highway",
+     "Bopal",
+     "South Bopal",
+     "Navrangpura",
+     "Paldi",
+     "Ambawadi",
+     "Memnagar",
+     "Naranpura",
+     "Ghatlodia",
+     "Gota",
+     "Chandkheda",
+     "Sabarmati",
+     "Motera"
+    ]
+   },
+   {
+    "name": "East Ahmedabad",
+    "inp": "",
+    "blurb": "the Maninagar, Nikol and Naroda side, east of the river",
+    "areas": [
+     "Maninagar",
+     "Nikol",
+     "Naroda",
+     "Vastral",
+     "Bapunagar",
+     "Isanpur"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gurgaon",
+  "order": 8,
+  "name": "Gurgaon",
+  "aka": "Gurugram",
+  "state": "Haryana",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "CBSE, with IB and Cambridge schools",
+  "study": "Gurgaon's schools are largely CBSE, with several international-curriculum schools as well. Most Class 11 and 12 science students here are preparing for JEE or NEET, and many also sit CUET for Delhi University.",
+  "online": "Gurgaon is spread out along its sector roads. A live online class means no evening drive to a coaching centre and back.",
+  "exam": "cuet-physics",
+  "zones": [
+   {
+    "name": "East Gurgaon",
+    "inp": "",
+    "blurb": "the DLF phases, Sushant Lok and the Golf Course Road and Sohna Road sectors",
+    "areas": [
+     "DLF Phase 1",
+     "DLF Phase 2",
+     "DLF Phase 3",
+     "DLF Phase 4",
+     "DLF Phase 5",
+     "Sushant Lok",
+     "Golf Course Road",
+     "Golf Course Extension Road",
+     "Sector 56",
+     "Sector 57",
+     "South City 1",
+     "South City 2",
+     "Sohna Road",
+     "Nirvana Country"
+    ]
+   },
+   {
+    "name": "West Gurgaon",
+    "inp": "",
+    "blurb": "the old city and the newer sectors towards the Dwarka Expressway",
+    "areas": [
+     "Old Gurgaon",
+     "Sector 14",
+     "Palam Vihar",
+     "Dwarka Expressway",
+     "New Gurgaon"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "noida",
+  "order": 9,
+  "name": "Noida",
+  "aka": "Greater Noida",
+  "state": "Uttar Pradesh",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "CBSE, with ISC in some schools",
+  "study": "Noida and Greater Noida schools are mostly CBSE. Class 11 and 12 science students here commonly prepare for JEE or NEET alongside school, and CUET is the route into Delhi University.",
+  "online": "From Sector 15 to Noida Extension is a long way by road. Online, the distance stops mattering.",
+  "exam": "cuet-physics",
+  "zones": [
+   {
+    "name": "Central Noida",
+    "inp": "",
+    "blurb": "the older sectors near the Delhi border and the Sector 62 side",
+    "areas": [
+     "Sector 15",
+     "Sector 18",
+     "Sector 27",
+     "Sector 37",
+     "Sector 50",
+     "Sector 62"
+    ]
+   },
+   {
+    "name": "South Noida",
+    "inp": "",
+    "blurb": "the sectors along the Noida-Greater Noida Expressway and the residential 70s sectors",
+    "areas": [
+     "Sector 76",
+     "Sector 78",
+     "Sector 93",
+     "Sector 137",
+     "Sector 150"
+    ]
+   },
+   {
+    "name": "Greater Noida",
+    "inp": "",
+    "blurb": "the newer townships beyond Noida proper",
+    "areas": [
+     "Noida Extension",
+     "Greater Noida",
+     "Knowledge Park"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ghaziabad",
+  "order": 10,
+  "name": "Ghaziabad",
+  "aka": "",
+  "state": "Uttar Pradesh",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "CBSE, with ISC in some schools",
+  "study": "Most Ghaziabad schools follow CBSE. Science students in Classes 11 and 12 here usually prepare for JEE or NEET, and many target Delhi University through CUET.",
+  "online": "Students in Indirapuram or Raj Nagar no longer need to travel into Delhi for a good physics class. It comes to their screen.",
+  "exam": "cuet-physics",
+  "zones": [
+   {
+    "name": "Trans-Hindon Ghaziabad",
+    "inp": "",
+    "blurb": "the Indirapuram, Vaishali and Vasundhara side next to Delhi and Noida",
+    "areas": [
+     "Indirapuram",
+     "Vaishali",
+     "Vasundhara",
+     "Kaushambi",
+     "Crossings Republik",
+     "Sahibabad"
+    ]
+   },
+   {
+    "name": "Ghaziabad city",
+    "inp": "",
+    "blurb": "the main city east of the Hindon river",
+    "areas": [
+     "Raj Nagar",
+     "Raj Nagar Extension",
+     "Kavi Nagar",
+     "Shastri Nagar",
+     "Mohan Nagar"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "faridabad",
+  "order": 11,
+  "name": "Faridabad",
+  "aka": "",
+  "state": "Haryana",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "CBSE and Haryana Board",
+  "study": "Faridabad schools are mostly CBSE, with some under the Haryana board. Science students here typically prepare for JEE or NEET, and CUET is the route into Delhi University.",
+  "online": "A live online class saves Faridabad students the trip up Mathura Road to a Delhi coaching centre.",
+  "exam": "cuet-physics",
+  "zones": [
+   {
+    "name": "Central Faridabad",
+    "inp": "",
+    "blurb": "the planned sectors along the Delhi-Mathura road",
+    "areas": [
+     "Sector 15",
+     "Sector 16",
+     "Sector 21",
+     "Sector 28",
+     "Sector 37"
+    ]
+   },
+   {
+    "name": "West and Greater Faridabad",
+    "inp": "",
+    "blurb": "the NIT area, Ballabgarh and the newer Neharpar sectors",
+    "areas": [
+     "NIT Faridabad",
+     "Greater Faridabad",
+     "Ballabgarh",
+     "Surajkund",
+     "Sainik Colony"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "navi-mumbai",
+  "order": 12,
+  "name": "Navi Mumbai",
+  "aka": "",
+  "state": "Maharashtra",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Maharashtra State Board (HSC) and CBSE",
+  "study": "Navi Mumbai students attend CBSE schools or move to junior college under the Maharashtra State Board after Class 10. Engineering aspirants here usually prepare for MHT-CET and JEE Main together.",
+  "online": "A live online class means no Harbour line trip into Mumbai for coaching.",
+  "exam": "mht-cet-physics",
+  "zones": [
+   {
+    "name": "North Navi Mumbai",
+    "inp": "",
+    "blurb": "the nodes from Vashi up to Airoli along the Thane-Belapur road",
+    "areas": [
+     "Vashi",
+     "Sanpada",
+     "Kopar Khairane",
+     "Ghansoli",
+     "Airoli"
+    ]
+   },
+   {
+    "name": "South Navi Mumbai",
+    "inp": "",
+    "blurb": "the nodes from Nerul and Belapur down to Kharghar and Panvel",
+    "areas": [
+     "Nerul",
+     "Seawoods",
+     "CBD Belapur",
+     "Kharghar",
+     "Kamothe",
+     "Panvel",
+     "New Panvel",
+     "Ulwe"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "thane",
+  "order": 13,
+  "name": "Thane",
+  "aka": "",
+  "state": "Maharashtra",
+  "focus": false,
+  "enabled": true,
+  "builtin": true,
+  "boards": "Maharashtra State Board (HSC) and CBSE",
+  "study": "Thane students follow the Maharashtra State Board through junior college or study in CBSE schools. MHT-CET and JEE Main are the usual pair of exams for engineering aspirants.",
+  "online": "From Ghodbunder Road or Dombivli, getting to a coaching class can take longer than the class itself. Online, it takes no time at all.",
+  "exam": "mht-cet-physics",
+  "zones": [
+   {
+    "name": "Thane city",
+    "inp": "",
+    "blurb": "the Thane West neighbourhoods from the station area out along Ghodbunder Road",
+    "areas": [
+     "Ghodbunder Road",
+     "Hiranandani Estate",
+     "Majiwada",
+     "Naupada",
+     "Kolshet",
+     "Manpada",
+     "Vasant Vihar",
+     "Wagle Estate",
+     "Kalwa"
+    ]
+   },
+   {
+    "name": "Kalyan-Dombivli belt",
+    "inp": "the Kalyan-Dombivli belt",
+    "blurb": "the Central line towns beyond Thane",
+    "areas": [
+     "Kalyan",
+     "Dombivli",
+     "Ambernath",
+     "Badlapur",
+     "Ulhasnagar"
+    ]
+   }
+  ]
+ }
+]

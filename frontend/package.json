@@ -1,0 +1,23 @@
+{
+  "name": "physicsteach-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PhysicsTeach website and admin panel (React, Next.js). Builds to static HTML in ./out",
+  "scripts": {
+    "sync": "node scripts/fetch-data.mjs",
+    "predev": "node scripts/fetch-data.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/fetch-data.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
