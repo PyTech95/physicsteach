@@ -69,3 +69,6 @@ export const BOARD_IDS = Object.keys(BOARDS);
 export const FIGS = raw.figures;
 export const STEPS = raw.steps;
 export const GENERAL_FAQS = raw.general_faqs;
+
+// ---- blog posts that are marked published, newest first
+export const POSTS = raw.posts || [];

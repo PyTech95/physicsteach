@@ -1,6 +1,6 @@
 # PhysicsTeach — website and admin panel for SR Sir (S. Ranjan)
 
-Website for **physicsteach.com**: 3,470 pages for online physics classes across 14 cities, with an admin panel.
+Website for **physicsteach.com**: 3,470 pages for online physics classes across 14 cities, a blog, and an admin panel.
 
 | Part | Built with | Folder |
 |---|---|---|
@@ -19,8 +19,8 @@ physicsteach/
 ├── frontend/                     React (Next.js)
 │   ├── src/
 │   │   ├── app/                  one folder per address
-│   │   │   ├── (site)/           the public website: home, courses, notes, cities, areas
-│   │   │   └── admin/            the admin panel (sign in, leads, cities, courses, publish…)
+│   │   │   ├── (site)/           the public website: home, courses, notes, blog, cities, areas
+│   │   │   └── admin/            the admin panel (sign in, leads, cities, courses, blog, publish…)
 │   │   ├── views/                the page of each kind (HomePage, CoursePages, CityPages…)
 │   │   ├── components/site/      header, footer, hero + blackboard, demo form, simulator…
 │   │   ├── components/admin/     admin frame, form fields, API calls
@@ -37,9 +37,9 @@ physicsteach/
 │   │   ├── db/                   MongoDB connection and indexes
 │   │   ├── models/               shapes of the data the API accepts
 │   │   ├── routers/              public.py, auth.py, admin.py
-│   │   └── services/             leads, cities, courses, site settings, publish, seed
+│   │   └── services/             leads, cities, courses, blog posts, site settings, publish, seed
 │   ├── scripts/                  seed.py, create_admin.py
-│   ├── seed/                     the site's starting content as JSON (cities, courses, notes…)
+│   ├── seed/                     the site's starting content as JSON (cities, courses, notes, first blog posts…)
 │   ├── tests/
 │   └── requirements.txt
 ├── deploy/                       nginx.conf, physicsteach-api.service, publish.sh
@@ -99,6 +99,7 @@ What the panel does:
 | Contact details | Phone, WhatsApp, email, address, demo button text, home-page numbers, photos of SR Sir, Search Console and Analytics codes. |
 | Cities and areas | Switch a city on or off, edit its text, add or remove zones and areas, add a city. |
 | Courses | Show or hide a course, edit its text and FAQs, choose which get a page per city and per area, add a course. |
+| Blog | Write, edit, publish and delete blog posts. Each published post becomes a page under `/blog/`. |
 | Page text | Home page heading, Google title and description, the fees answer, the questions and answers. |
 | Publish | Rebuilds all pages with the saved changes. |
 | All pages | Search the list of every page on the site and open any of them. |
@@ -213,8 +214,17 @@ backend/.venv/bin/pip install -r backend/requirements.txt && sudo systemctl rest
   teacher, Course, Service with the area served, breadcrumbs, FAQ).
 - `sitemap.xml` is an index of 15 sitemaps (main pages + one per city). They are rebuilt on every publish from the
   pages that actually exist. `robots.txt` keeps `/admin/` and `/api/` out.
-- **Search Console:** add `physicsteach.com` as a Domain property (DNS record), or paste the HTML-tag code under
-  Contact details in the admin panel and publish. Submit `https://physicsteach.com/sitemap.xml`.
+- **Search Console:** add `https://physicsteach.com/` as a property, choose the "HTML tag" method, paste only the code
+  from `content="..."` under Contact details > Google Search Console code in the admin panel, press Publish, then press
+  Verify in Search Console. Submit `https://physicsteach.com/sitemap.xml`. (A Domain property verified by a DNS record
+  also works and needs nothing on the site.)
+- **Google Analytics (GA4):** create a property and a Web data stream for `https://physicsteach.com`, copy the
+  Measurement ID (`G-…`), paste it under Contact details > Google Analytics ID and press Publish. Besides page views,
+  the site then sends three events: `generate_lead` (demo form sent), `click_call` and `click_whatsapp`. Mark
+  `generate_lead` as a key event in Analytics to count enquiries.
+- **Blog:** posts are written in the admin panel (Blog) in plain text with a few marks for headings, lists, tips,
+  formulas and links; the editor shows them. A post appears on the site after it is marked Published and the site is
+  published. Five starter posts are added to the database the first time the backend starts with this version.
 - **Launching in stages (recommended for a new domain):** a new domain that opens 3,400 location pages on day one
   usually sees most of them "Crawled - currently not indexed", and Google's spam policies name mass location pages as a
   risk. `frontend/src/lib/config.js` has `NOINDEX_TIERS`; list `"locality"` and `"locality-course"` there to launch
@@ -226,6 +236,7 @@ backend/.venv/bin/pip install -r backend/requirements.txt && sudo systemctl rest
 | Main pages | 9 | `/`, `/online-physics-classes/`, `/about-sr-sir/` |
 | Courses | 12 | `/courses/iit-jee-physics/` |
 | Chapter notes (Class 9-12) | 42 | `/physics-notes/class-11/laws-of-motion/` |
+| Blog (list + posts) | 6 to start | `/blog/how-to-solve-physics-numericals/` |
 | Cities + list | 15 | `/physics-teacher-in-pune/` |
 | Online classes by city | 14 | `/online-physics-classes-in-noida/` |
 | Course in a city | 140 | `/physics-teacher-in-mumbai/mht-cet-physics/` |
@@ -245,6 +256,8 @@ backend/.venv/bin/pip install -r backend/requirements.txt && sudo systemctl rest
 - **State exam and Olympiad pages.** Added because they use the same Class 11-12 physics. Hide either course under Courses if he does not teach it.
 - **Testimonials and results.** None are on the site. Add real ones, with permission, when you have them.
 - **Chapter notes and exam facts.** 37 chapters carry his name, and exam patterns change each season. A read-through by him is worth it.
+- **Blog posts.** The five starter posts are published under the site's name, not his. Ask him to read them, and put
+  his name in the Author box of any post he has checked or written.
 
 ## Fonts
 

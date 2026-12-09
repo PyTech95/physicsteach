@@ -25,6 +25,11 @@ async def lifespan(app: FastAPI):
     counts = seed.seed_if_empty()
     if counts:
         print("First start: loaded the website content into MongoDB:", counts, flush=True)
+    added = seed.seed_posts_once()
+    if added:
+        print("Added %d starter blog posts. Press Publish in the admin panel to put them on the website." % added, flush=True)
+        from app.services.common import mark_dirty
+        mark_dirty()
     publish.recover()
     if not auth_service.admin_exists():
         print("No admin yet. Create one at  /admin/setup/?code=%s   (or run: python -m scripts.create_admin)"

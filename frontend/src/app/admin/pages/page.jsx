@@ -2,13 +2,14 @@
 // A searchable list of every page that is on the website right now (written by the build to /admin/pages.json).
 import { useEffect, useMemo, useState } from 'react';
 
-const TYPES = [['', 'All pages'], ['main', 'Main pages'], ['course', 'Courses'], ['notes', 'Chapter notes'], ['city', 'Cities'],
+const TYPES = [['', 'All pages'], ['main', 'Main pages'], ['course', 'Courses'], ['notes', 'Chapter notes'], ['blog', 'Blog'], ['city', 'Cities'],
   ['city-course', 'Course in a city'], ['area', 'Areas'], ['area-course', 'Course in an area']];
 
 function typeOf(path) {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'courses') return 'course';
   if (parts[0] === 'physics-notes') return 'notes';
+  if (parts[0] === 'blog') return 'blog';
   if (!parts[0] || !/^(physics-teacher-in-|online-physics-classes-in-)/.test(parts[0])) return parts[0] === 'physics-teacher-near-me' ? 'city' : 'main';
   if (parts.length === 1) return 'city';
   if (parts.length === 3) return 'area-course';

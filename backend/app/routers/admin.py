@@ -6,8 +6,8 @@ from fastapi.responses import Response
 
 from app.core.security import now, require_admin
 from app.db.mongo import get_db
-from app.models.schemas import CityIn, ContactIn, CourseIn, LeadUpdate, TextIn
-from app.services import cities, courses, leads, publish, seed, site_settings
+from app.models.schemas import CityIn, ContactIn, CourseIn, LeadUpdate, PostIn, TextIn
+from app.services import cities, courses, leads, posts, publish, seed, site_settings
 from app.services.common import mark_dirty
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_admin)])
@@ -24,7 +24,8 @@ def dashboard():
                 site=dict(phone=site.get("phone_display", ""), whatsapp="+" + site.get("whatsapp", ""),
                           email=site.get("email", ""), base=site.get("base", "")),
                 cities=len(on), areas=sum(len(z.get("areas", [])) for c in on for z in c.get("zones", [])),
-                courses=db.courses.count_documents({"hidden": {"$ne": True}}))
+                courses=db.courses.count_documents({"hidden": {"$ne": True}}),
+                posts=db.posts.count_documents({"published": True}))
 
 
 # ------------------------------------------------------------------ leads
@@ -142,6 +143,38 @@ def reset_course(key: str):
 def delete_course(key: str):
     courses.delete(key)
     return {"ok": True}
+
+
+# ------------------------------------------------------------------ blog
+@router.get("/posts")
+def list_posts():
+    return dict(posts=posts.listing())
+
+
+@router.post("/posts")
+def create_post(data: PostIn):
+    return {"ok": True, "slug": posts.create(data)}
+
+
+@router.get("/posts/{slug}")
+def get_post(slug: str):
+    return dict(post=posts.get(slug), courses=posts.course_choices())
+
+
+@router.put("/posts/{slug}")
+def update_post(slug: str, data: PostIn):
+    return {"ok": True, "slug": posts.update(slug, data)}
+
+
+@router.delete("/posts/{slug}")
+def delete_post(slug: str):
+    posts.delete(slug)
+    return {"ok": True}
+
+
+@router.get("/post-options")
+def post_options():
+    return dict(courses=posts.course_choices())
 
 
 # ------------------------------------------------------------------ publish

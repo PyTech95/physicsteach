@@ -25,4 +25,5 @@ def build():
         steps=content_item(db, "steps", []),
         general_faqs=content_item(db, "general_faqs", []),
         class_blurbs=content_item(db, "class_blurbs", {}),
+        posts=[strip_id(p) for p in db.posts.find({"published": True}).sort([("date", -1), ("slug", 1)])],
     )

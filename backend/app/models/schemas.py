@@ -55,6 +55,18 @@ class TextIn(BaseModel):
     general_faqs: list[list[str]] = Field(default_factory=list)
 
 
+class PostIn(BaseModel):
+    title: str = ""
+    slug: str = ""
+    description: str = ""        # the line shown in Google under the title
+    excerpt: str = ""            # the line shown on the blog list and under the heading
+    body: str = ""               # the article, in the simple formatting described on the admin page
+    course: str = ""             # optional: a course to link to at the end of the post
+    author: str = ""
+    date: str = ""               # YYYY-MM-DD
+    published: bool = False
+
+
 class ZoneIn(BaseModel):
     name: str = ""
     inp: str = ""

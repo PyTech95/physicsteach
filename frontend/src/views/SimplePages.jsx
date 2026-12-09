@@ -5,7 +5,7 @@ import Hero from '@/components/site/Hero';
 import { ChatBubbleIcon, PhoneIcon } from '@/components/site/icons';
 import { YouTubeBlock } from '@/components/site/shared';
 import { cName } from '@/lib/courses';
-import { BASE_CITY, BRAND, CITIES, COURSE_ORDER, GENERAL_FAQS, PHONE, SITE, T, TEL, TF, WA } from '@/lib/data';
+import { BASE_CITY, BRAND, CITIES, COURSE_ORDER, GENERAL_FAQS, PHONE, POSTS, SITE, T, TEL, TF, WA } from '@/lib/data';
 import { cityPath, coursePath, notesClassPath, onlineCityPath } from '@/lib/paths';
 import { crumbSchema, faqSchema, orgSchema, pageMeta } from '@/lib/seo';
 
@@ -157,6 +157,12 @@ export function SitemapPage() {
         <Links items={[['All courses', '/courses/'], ...COURSE_ORDER.map((cs) => [cName(cs), coursePath(cs)])]} />
         <h2 className="chapters-h">Chapter notes</h2>
         <Links items={[['All notes', '/physics-notes/'], ...[9, 10, 11, 12].map((k) => [`Class ${k} notes`, notesClassPath(k)])]} />
+        {POSTS.length ? (
+          <>
+            <h2 className="chapters-h">Blog</h2>
+            <Links items={[['All blog posts', '/blog/'], ...POSTS.map((p) => [p.title, `/blog/${p.slug}/`])]} />
+          </>
+        ) : null}
         <h2 className="chapters-h">Cities</h2>
         <Links items={[['All cities', '/physics-teacher-near-me/'], ...CITIES.map((c) => ['Physics teacher in ' + c.name, cityPath(c)]),
           ...CITIES.map((c) => ['Online classes in ' + c.name, onlineCityPath(c)])]} />

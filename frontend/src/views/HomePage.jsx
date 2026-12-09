@@ -8,10 +8,11 @@ import Simulator from '@/components/site/Simulator';
 import Stat from '@/components/site/Stat';
 import { SIM } from '@/lib/config';
 import { cName, cOne } from '@/lib/courses';
-import { ALMA, BASE_CITY, CHAPTERS, CITIES, CITY, COURSE_ORDER, FOCUS_ORDER, GENERAL_FAQS, GY, N_CITIES, SITE, T, TF } from '@/lib/data';
+import { ALMA, BASE_CITY, CHAPTERS, CITIES, CITY, COURSE_ORDER, FOCUS_ORDER, GENERAL_FAQS, GY, N_CITIES, POSTS, SITE, T, TF } from '@/lib/data';
 import { areaPath, cityPath, coursePath, notesClassPath } from '@/lib/paths';
 import { faqSchema, orgSchema, pageMeta } from '@/lib/seo';
 import { tx } from '@/lib/text';
+import { PostCards } from './BlogPages';
 
 export const homeMeta = () => pageMeta({ path: '/', title: tx('home_title'), desc: tx('home_desc') });
 
@@ -173,6 +174,15 @@ export default function HomePage() {
           </div>
         </div>
       </Sec>
+
+      {POSTS.length ? (
+        <Sec cls="sec--sky">
+          <h2>From the blog</h2>
+          <p className="sec__intro">Study methods, exam advice and the ideas students ask about most.</p>
+          <PostCards posts={POSTS.slice(0, 3)} />
+          <p className="mt"><SiteLink className="btn btn--line" href="/blog/">All blog posts</SiteLink></p>
+        </Sec>
+      ) : null}
 
       <Sec cls="sec--white">
         <h2>Questions parents and students ask</h2>

@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { api } from './api';
 
 const NAV = [['Dashboard', '/admin/'], ['Leads', '/admin/leads/'], ['Contact details', '/admin/contact/'],
-  ['Cities and areas', '/admin/cities/'], ['Courses', '/admin/courses/'], ['Page text', '/admin/text/'],
+  ['Cities and areas', '/admin/cities/'], ['Courses', '/admin/courses/'], ['Blog', '/admin/blog/'], ['Page text', '/admin/text/'],
   ['Publish', '/admin/publish/'], ['All pages', '/admin/pages/'], ['Password', '/admin/password/']];
 
 const AdminContext = createContext({ publish: null, refreshPublish: () => {} });

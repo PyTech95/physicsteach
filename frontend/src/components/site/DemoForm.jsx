@@ -27,6 +27,7 @@ export default function DemoForm({ whatsapp, phone, tel, options, course = '', a
         body: JSON.stringify({ name, phone: number, course: chosen, area: where, website: form.elements.website.value, page: window.location.pathname }),
       }).catch(() => {});
     } catch { /* WhatsApp still opens */ }
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { course: chosen || 'not chosen', page_path: window.location.pathname });
     const lines = ['Hello SR Sir, I would like to book a demo class.', 'Name: ' + name, 'Phone: ' + number,
       'Class / course: ' + (chosen || 'not chosen'), 'Area: ' + (where || 'not given')];
     window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');

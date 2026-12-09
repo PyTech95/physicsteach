@@ -4,11 +4,12 @@ import { preload } from 'react-dom';
 import '@/styles/site.css';
 import Footer from '@/components/site/Footer';
 import HeaderNav from '@/components/site/HeaderNav';
+import Track from '@/components/site/Track';
 import { ChatBubbleIcon, PhoneIcon } from '@/components/site/icons';
 import { BRAND, DEMO, PHONE, SITE, T, TEL, WA } from '@/lib/data';
 import { tx } from '@/lib/text';
 
-const NAV = [['Online Classes', '/online-physics-classes/'], ['Courses', '/courses/'], ['Notes', '/physics-notes/'],
+const NAV = [['Online Classes', '/online-physics-classes/'], ['Courses', '/courses/'], ['Notes', '/physics-notes/'], ['Blog', '/blog/'],
   ['Cities', '/physics-teacher-near-me/'], ['Videos', '/videos/'], ['About SR Sir', '/about-sr-sir/'], ['Contact', '/contact/']];
 
 export default function SiteLayout({ children }) {
@@ -36,6 +37,7 @@ export default function SiteLayout({ children }) {
           <Script id="ga4" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4_id}');`}
           </Script>
+          <Track />
         </>
       ) : null}
     </>
