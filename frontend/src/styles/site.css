@@ -482,3 +482,22 @@ h1{font-size:clamp(2.05rem,5vw,3.3rem)}
 @media (prefers-reduced-motion:no-preference){.live::before{animation:blink 1.6s ease-in-out infinite}}
 @keyframes blink{50%{opacity:.25}}
 @media (min-width:980px) and (max-width:1179px){.nav a{padding:.5rem .42rem;font-size:.97rem}.hdr__cta{display:none}}
+
+/* ---- blog */
+.posts{list-style:none;display:grid;gap:1.25rem}
+@media (min-width:760px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.postcard{display:grid;gap:.5rem;align-content:start;height:100%;padding:1.35rem 1.5rem 1.5rem;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;color:var(--ink);text-decoration:none}
+.postcard:hover{border-color:var(--ink)}
+.postcard h3{font-size:1.25rem;line-height:1.25}
+.postcard p{color:var(--ink-soft)}
+.postcard__date{font-size:.9rem;color:var(--ink-soft)}
+.postcard .card__go{margin-top:.25rem}
+.post{margin-inline:auto}
+.post__meta{color:var(--ink-soft);font-size:.98rem;margin-bottom:1.25rem}
+.post h2{margin-top:2.2rem}
+.post p{margin:0 0 1em}
+.post .tip{margin:1.5rem 0;padding:1rem 1.25rem;border-left:5px solid var(--yellow,#F5D54A);background:#FFF8DC;border-radius:0 10px 10px 0}
+.post .tip p{margin:0;font-weight:600}
+.post .formulas{margin:1.25rem 0;padding:1rem 1.25rem;background:var(--board,#1F3D36);color:var(--chalk,#F1EFE4);border-radius:10px;font:400 1.3rem/1.5 var(--hand);overflow-x:auto}
+.post .formulas p{margin:0;white-space:nowrap}

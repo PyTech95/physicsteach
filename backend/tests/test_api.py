@@ -145,3 +145,28 @@ def test_publish(admin):
     assert status["status"] == "ok" and status["pages"] == 3470 and status["dirty"] is False
     assert admin.post("/api/admin/publish/reset-content", headers=X).status_code == 200
     assert len(admin.get("/api/public/site-data").json()["cities"]) == 14
+
+
+def test_blog_posts(admin):
+    data = admin.get("/api/public/site-data").json()
+    assert len(data["posts"]) == 5 and all(p["published"] for p in data["posts"])          # starter posts, added once
+    listing = admin.get("/api/admin/posts").json()["posts"]
+    assert len(listing) == 5 and listing[0]["words"] > 400
+    body = "## Why it matters\n\n" + "Kirchhoff's laws let you solve any circuit. " * 40 + "\n\n- <script>alert(1)</script>first point\n- second point"
+    new = dict(title="Kirchhoff's laws, step by step", description="How to apply Kirchhoff's two laws to a circuit without sign errors.",
+               body=body, course="class-12-physics", published=False, date="2026-12-10")
+    assert admin.post("/api/admin/posts", json=dict(new, body="too short"), headers=X).status_code == 400
+    assert admin.post("/api/admin/posts", json=dict(new, date="10/12/2026"), headers=X).status_code == 400
+    assert admin.post("/api/admin/posts", json=new, headers=X).json()["slug"] == "kirchhoff-s-laws-step-by-step"
+    assert admin.post("/api/admin/posts", json=new, headers=X).status_code == 400                    # same address twice
+    saved = admin.get("/api/admin/posts/kirchhoff-s-laws-step-by-step").json()["post"]
+    assert "<script>" not in saved["body"] and "first point" in saved["body"] and saved["excerpt"] == new["description"]
+    assert len(admin.get("/api/public/site-data").json()["posts"]) == 5                               # a draft is not on the site
+    assert admin.put("/api/admin/posts/kirchhoff-s-laws-step-by-step", json=dict(new, published=True, slug="kirchhoffs-laws"), headers=X).json()["slug"] == "kirchhoffs-laws"
+    posts = admin.get("/api/public/site-data").json()["posts"]
+    assert len(posts) == 6 and posts[0]["slug"] == "kirchhoffs-laws" and posts[0]["course"] == "class-12-physics"
+    assert admin.delete("/api/admin/posts/kirchhoffs-laws", headers=X).status_code == 200
+    assert admin.delete("/api/admin/posts/how-to-solve-physics-numericals", headers=X).status_code == 200
+    assert admin.post("/api/admin/publish/reset-content", headers=X).status_code == 200              # does not bring a deleted post back
+    assert len(admin.get("/api/admin/posts").json()["posts"]) == 4
+    assert admin.get("/api/admin/dashboard").json()["posts"] == 4

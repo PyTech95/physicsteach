@@ -20,6 +20,8 @@ export const DEMO = SITE.demo_label;
 export const BASE_CITY = SITE.base_city;
 export const ORG_ID = SITE.base + '/#org';
 export const PERSON_ID = SITE.base + '/#sr-sir';
+// Google Analytics ID: the one saved in the admin panel, otherwise the one in frontend/.env.production.
+export const GA_ID = SITE.ga4_id || process.env.NEXT_PUBLIC_GA_ID || '';
 
 // ---- cities
 export const EXAMS = Object.fromEntries(raw.exams.map((e) => [e.slug, e]));
@@ -69,3 +71,6 @@ export const BOARD_IDS = Object.keys(BOARDS);
 export const FIGS = raw.figures;
 export const STEPS = raw.steps;
 export const GENERAL_FAQS = raw.general_faqs;
+
+// ---- blog posts that are marked published, newest first
+export const POSTS = raw.posts || [];

@@ -38,3 +38,5 @@ def ensure_indexes():
     db.cities.create_index([("slug", ASCENDING)], unique=True)
     db.courses.create_index([("key", ASCENDING)], unique=True)
     db.chapters.create_index([("cls", ASCENDING), ("n", ASCENDING)])
+    db.posts.create_index([("slug", ASCENDING)], unique=True)
+    db.posts.create_index([("date", DESCENDING)])

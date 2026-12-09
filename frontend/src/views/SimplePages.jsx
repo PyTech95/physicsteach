@@ -5,7 +5,7 @@ import Hero from '@/components/site/Hero';
 import { ChatBubbleIcon, PhoneIcon } from '@/components/site/icons';
 import { YouTubeBlock } from '@/components/site/shared';
 import { cName } from '@/lib/courses';
-import { BASE_CITY, BRAND, CITIES, COURSE_ORDER, GENERAL_FAQS, PHONE, SITE, T, TEL, TF, WA } from '@/lib/data';
+import { BASE_CITY, BRAND, CITIES, COURSE_ORDER, GA_ID, GENERAL_FAQS, PHONE, POSTS, SITE, T, TEL, TF, WA } from '@/lib/data';
 import { cityPath, coursePath, notesClassPath, onlineCityPath } from '@/lib/paths';
 import { crumbSchema, faqSchema, orgSchema, pageMeta } from '@/lib/seo';
 
@@ -89,7 +89,7 @@ export function PrivacyPage() {
           <p>When you fill in the demo form, the name, phone number, class and area you enter are saved so that {T}&apos;s team can call you back. The form also opens WhatsApp on your device with the same details typed into a message. If you call, message or email, we receive your name, phone number and whatever you choose to tell us.</p>
           <h2>How it is used</h2>
           <p>Only to reply to you and to arrange classes. It is not sold or passed to anyone for marketing.</p>
-          {SITE.ga4_id ? (
+          {GA_ID ? (
             <>
               <h2>Analytics</h2>
               <p>This site uses Google Analytics to count visits and see which pages are read. Google sets cookies for this purpose.</p>
@@ -157,6 +157,12 @@ export function SitemapPage() {
         <Links items={[['All courses', '/courses/'], ...COURSE_ORDER.map((cs) => [cName(cs), coursePath(cs)])]} />
         <h2 className="chapters-h">Chapter notes</h2>
         <Links items={[['All notes', '/physics-notes/'], ...[9, 10, 11, 12].map((k) => [`Class ${k} notes`, notesClassPath(k)])]} />
+        {POSTS.length ? (
+          <>
+            <h2 className="chapters-h">Blog</h2>
+            <Links items={[['All blog posts', '/blog/'], ...POSTS.map((p) => [p.title, `/blog/${p.slug}/`])]} />
+          </>
+        ) : null}
         <h2 className="chapters-h">Cities</h2>
         <Links items={[['All cities', '/physics-teacher-near-me/'], ...CITIES.map((c) => ['Physics teacher in ' + c.name, cityPath(c)]),
           ...CITIES.map((c) => ['Online classes in ' + c.name, onlineCityPath(c)])]} />

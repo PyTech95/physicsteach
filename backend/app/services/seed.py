@@ -47,5 +47,21 @@ def seed_if_empty():
     return None
 
 
+def seed_posts_once():
+    """Add the starter blog posts one time only. After that the posts belong to the admin:
+    editing or deleting them is never undone by a restart or by putting the original content back."""
+    db = get_db()
+    internal = db.settings.find_one({"_id": "internal"}) or {}
+    if internal.get("posts_seeded"):
+        return 0
+    added = 0
+    for post in load("posts"):
+        if db.posts.find_one({"slug": post["slug"]}) is None:
+            db.posts.insert_one(dict(post))
+            added += 1
+    db.settings.update_one({"_id": "internal"}, {"$set": {"posts_seeded": True}}, upsert=True)
+    return added
+
+
 def original_course(key):
     return next((c for c in load("courses") if c["key"] == key), None)

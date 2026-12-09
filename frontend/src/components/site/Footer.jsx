@@ -4,7 +4,7 @@ import { SiteLink } from './blocks';
 
 const FOOT_COURSES = [['Class 11 Physics', 'class-11-physics'], ['Class 12 Physics', 'class-12-physics'], ['IIT-JEE Physics', 'iit-jee-physics'],
   ['NEET Physics', 'neet-physics'], ['Board Exam Physics', 'board-exam-physics']];
-const FOOT_MORE = [['Online classes', '/online-physics-classes/'], ['Chapter notes', '/physics-notes/'], ['Videos', '/videos/'],
+const FOOT_MORE = [['Online classes', '/online-physics-classes/'], ['Chapter notes', '/physics-notes/'], ['Blog', '/blog/'], ['Videos', '/videos/'],
   ['About SR Sir', '/about-sr-sir/'], ['Questions and answers', '/faq/'], ['Contact', '/contact/'], ['Privacy', '/privacy/'],
   ['Terms', '/terms/'], ['Sitemap', '/sitemap/']];
 

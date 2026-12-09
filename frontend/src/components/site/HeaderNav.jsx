@@ -11,6 +11,7 @@ function currentSection(path) {
   if (path.startsWith('/online-physics-classes')) return '/online-physics-classes/';
   if (path.startsWith('/courses/')) return '/courses/';
   if (path.startsWith('/physics-notes/')) return '/physics-notes/';
+  if (path.startsWith('/blog/')) return '/blog/';
   if (path.startsWith('/physics-teacher-')) return '/physics-teacher-near-me/';
   if (path.startsWith('/videos/')) return '/videos/';
   if (path.startsWith('/about-sr-sir/')) return '/about-sr-sir/';

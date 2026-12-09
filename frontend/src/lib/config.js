@@ -1,4 +1,4 @@
-// Staged indexing. Page types: "core", "course", "notes", "city", "city-course", "locality", "locality-course".
+// Staged indexing. Page types: "core", "course", "notes", "blog", "city", "city-course", "locality", "locality-course".
 // Any type listed here is built with <meta name="robots" content="noindex, follow"> and left out of the sitemaps,
 // so the strongest pages can be opened to Google first and the rest later. Empty = everything is indexable.
 export const NOINDEX_TIERS = [];
