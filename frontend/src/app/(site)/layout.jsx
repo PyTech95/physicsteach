@@ -6,7 +6,7 @@ import Footer from '@/components/site/Footer';
 import HeaderNav from '@/components/site/HeaderNav';
 import Track from '@/components/site/Track';
 import { ChatBubbleIcon, PhoneIcon } from '@/components/site/icons';
-import { BRAND, DEMO, PHONE, SITE, T, TEL, WA } from '@/lib/data';
+import { BRAND, DEMO, GA_ID, PHONE, SITE, T, TEL, WA } from '@/lib/data';
 import { tx } from '@/lib/text';
 
 const NAV = [['Online Classes', '/online-physics-classes/'], ['Courses', '/courses/'], ['Notes', '/physics-notes/'], ['Blog', '/blog/'],
@@ -31,11 +31,11 @@ export default function SiteLayout({ children }) {
         <a className="btn btn--line" href={TEL}><PhoneIcon />Call</a>
         <a className="btn btn--go" href={WA} rel="noopener"><ChatBubbleIcon />WhatsApp</a>
       </div>
-      {SITE.ga4_id ? (
+      {GA_ID ? (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4_id}`} strategy="afterInteractive" />
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4_id}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}
           </Script>
           <Track />
         </>

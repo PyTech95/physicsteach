@@ -214,12 +214,13 @@ backend/.venv/bin/pip install -r backend/requirements.txt && sudo systemctl rest
   teacher, Course, Service with the area served, breadcrumbs, FAQ).
 - `sitemap.xml` is an index of 15 sitemaps (main pages + one per city). They are rebuilt on every publish from the
   pages that actually exist. `robots.txt` keeps `/admin/` and `/api/` out.
-- **Search Console:** add `https://physicsteach.com/` as a property, choose the "HTML tag" method, paste only the code
-  from `content="..."` under Contact details > Google Search Console code in the admin panel, press Publish, then press
-  Verify in Search Console. Submit `https://physicsteach.com/sitemap.xml`. (A Domain property verified by a DNS record
+- **Search Console:** the property `https://physicsteach.com/` has been added and is verified by the file
+  `frontend/public/google9990a932c8f3fa4e.html` (keep it). After the next publish press Verify in Search Console.
+  (The HTML-tag method also works: paste the code under Contact details > Google Search Console code and publish.) Submit `https://physicsteach.com/sitemap.xml`. (A Domain property verified by a DNS record
   also works and needs nothing on the site.)
-- **Google Analytics (GA4):** create a property and a Web data stream for `https://physicsteach.com`, copy the
-  Measurement ID (`G-…`), paste it under Contact details > Google Analytics ID and press Publish. Besides page views,
+- **Google Analytics (GA4):** the property "physicsteach.com" exists (Measurement ID `G-EFLG4P7B6Y`, set in
+  `frontend/.env.production`), so the tag is on every page after the next publish. To use a different property, paste
+  its `G-…` ID under Contact details > Google Analytics ID and press Publish; the admin value wins. Besides page views,
   the site then sends three events: `generate_lead` (demo form sent), `click_call` and `click_whatsapp`. Mark
   `generate_lead` as a key event in Analytics to count enquiries.
 - **Blog:** posts are written in the admin panel (Blog) in plain text with a few marks for headings, lists, tips,
