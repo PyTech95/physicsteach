@@ -170,3 +170,18 @@ def test_blog_posts(admin):
     assert admin.post("/api/admin/publish/reset-content", headers=X).status_code == 200              # does not bring a deleted post back
     assert len(admin.get("/api/admin/posts").json()["posts"]) == 4
     assert admin.get("/api/admin/dashboard").json()["posts"] == 4
+
+
+def test_old_default_wording_is_refreshed(client):
+    from app.db.mongo import get_db
+    from app.services import seed
+
+    db = get_db()
+    old_title = seed.OLD_TEXT_DEFAULTS["home_title"][0]
+    db.settings.update_one({"_id": "site"}, {"$set": {"text.home_title": old_title, "text.home_desc": "Written by the admin."}})
+    assert seed.refresh_text_defaults() == 1
+    text = client.get("/api/public/site-data").json()["text"]
+    assert text["home_title"] == seed.load("settings")["text"]["home_title"] != old_title
+    assert len(text["home_title"].replace("{brand}", "PhysicsTeach").replace("{teacher}", "SR Sir")) <= 60
+    assert text["home_desc"] == "Written by the admin."
+    assert seed.refresh_text_defaults() == 0

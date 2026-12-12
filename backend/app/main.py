@@ -25,6 +25,10 @@ async def lifespan(app: FastAPI):
     counts = seed.seed_if_empty()
     if counts:
         print("First start: loaded the website content into MongoDB:", counts, flush=True)
+    if seed.refresh_text_defaults():
+        print("Updated the home page title and description to the shorter default wording.", flush=True)
+        from app.services.common import mark_dirty
+        mark_dirty()
     added = seed.seed_posts_once()
     if added:
         print("Added %d starter blog posts. Press Publish in the admin panel to put them on the website." % added, flush=True)

@@ -38,7 +38,7 @@ export function PostCards({ posts }) {
 // ------------------------------------------------------------------ all posts
 export const blogMeta = () => pageMeta({
   path: '/blog/', tier: 'blog', noindex: !POSTS.length,
-  title: ttl('Physics Blog: Study Methods and Exam Advice for 9–12, JEE, NEET', [' | ' + BRAND]),
+  title: ttl('Physics Blog: Study Methods and Exam Advice', [' | ' + BRAND]),
   desc: `Articles from ${BRAND} on how to study physics, solve numericals and prepare for boards, IIT-JEE and NEET, with worked examples.`,
 });
 

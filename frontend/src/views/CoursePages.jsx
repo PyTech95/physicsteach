@@ -27,7 +27,7 @@ export function Syllabus({ classes }) {
 
 // ------------------------------------------------------------------ all courses
 export const coursesHubMeta = () => pageMeta({
-  path: '/courses/', tier: 'course', title: `Physics Courses: Classes 9–12, IIT-JEE, NEET, Boards | ${BRAND}`,
+  path: '/courses/', tier: 'course', title: ttl('Physics Courses: Classes 9–12, IIT-JEE, NEET, Boards', [' | ' + BRAND]),
   desc: `Live online physics courses with ${T}: Class 9, 10, 11, 12, IIT-JEE, NEET, Olympiad, board exams, state entrance exams, foundation and B.Tech.`,
 });
 
@@ -48,7 +48,7 @@ export function CoursesHubPage() {
 
 // ------------------------------------------------------------------ one course
 export const courseMeta = (cs) => pageMeta({
-  path: coursePath(cs), tier: 'course', title: ttl(`${cName(cs)} Online Classes with ${T}`, [' | ' + BRAND]),
+  path: coursePath(cs), tier: 'course', title: ttl([`${cName(cs)} Online Classes with ${T}`, `${cName(cs)} Online Classes`], [' | ' + BRAND]),
   desc: `${COURSES[cs].one} Live online with ${T} (${TF}).`,
 });
 

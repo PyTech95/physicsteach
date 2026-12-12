@@ -14,7 +14,7 @@ export const CLASSES = [9, 10, 11, 12];
 // ------------------------------------------------------------------ all notes
 export const notesHubMeta = () => pageMeta({
   path: '/physics-notes/', tier: 'notes',
-  title: ttl('Physics Notes for Class 9, 10, 11 and 12: Formulas and Key Topics', [' | ' + BRAND]),
+  title: ttl('Physics Notes for Classes 9 to 12: Formulas and Key Topics', [' | ' + BRAND]),
   desc: `Free physics chapter notes for Classes 9 to 12: key topics, formula sheets and common mistakes for every NCERT chapter, from ${T}.`,
 });
 
@@ -41,7 +41,7 @@ export function NotesHubPage() {
 // ------------------------------------------------------------------ one class
 export const notesClassMeta = (cls) => pageMeta({
   path: notesClassPath(cls), tier: 'notes',
-  title: ttl(`Class ${cls} Physics Notes: All Chapters, Formulas and Key Topics`, [' | ' + BRAND]),
+  title: ttl(`Class ${cls} Physics Notes: Chapters, Formulas and Key Topics`, [' | ' + BRAND]),
   desc: `Class ${cls} physics notes chapter by chapter: key topics, formula sheet and common mistakes for each. Free from ${T}.`,
 });
 
@@ -79,7 +79,7 @@ export function NotesClassPage({ cls }) {
 // ------------------------------------------------------------------ one chapter
 export const chapterMeta = (ch) => pageMeta({
   path: chapterPath(ch), tier: 'notes',
-  title: ttl(`${ch.name}: Class ${ch.cls} Physics Notes and Formulas`, [' | ' + BRAND]),
+  title: ttl([`${ch.name}: Class ${ch.cls} Physics Notes and Formulas`, `${ch.name}: Class ${ch.cls} Physics Notes`, `${ch.name}: Class ${ch.cls} Notes`], [' | ' + BRAND]),
   desc: `Class ${ch.cls} physics notes on ${ch.name}: key topics, a formula sheet and the mistakes students make most. Free from ${T}.`,
 });
 

@@ -28,8 +28,8 @@
   "demo_label": "Book a demo class"
  },
  "text": {
-  "home_title": "{brand}: Online Physics Classes with {teacher} for IIT-JEE, NEET, 9–12",
-  "home_desc": "Live online physics classes with {teacher} ({teacher_full}), {alma} graduate teaching since {since}. Classes 9 to 12, IIT-JEE, NEET and board exams. Book a demo class.",
+  "home_title": "{brand}: Online Physics Classes with {teacher}, JEE & NEET",
+  "home_desc": "Live online physics classes with {teacher} ({teacher_full}), {alma} graduate teaching since {since}. Classes 9 to 12, IIT-JEE, NEET and boards. Book a demo.",
   "home_h1": "Online physics classes for IIT-JEE, NEET and Classes 9 to 12",
   "home_lede": "Taught live by {teacher} ({teacher_full}), an {alma} graduate who has taught physics since {since}. The concept first, then numericals on the board, then your doubts.",
   "topbar": "Live online physics classes across India, by an {alma} graduate",

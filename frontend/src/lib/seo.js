@@ -1,17 +1,19 @@
 // Search-engine details for a page: the <head> tags (through Next.js metadata) and the schema.org data.
 import { ALMA, ORG_ID, PERSON_ID, SITE, T, TF } from './data';
 import { NOINDEX_TIERS } from './config';
+import { fitDesc } from './util';
 
 /** Next.js metadata for one page. `tier` is the page type (see lib/config.js). */
 export function pageMeta({ path, title, desc, tier = 'core', noindex = false }) {
   const url = SITE.base + path;
   const hidden = noindex || NOINDEX_TIERS.includes(tier);
+  const description = fitDesc(desc);
   return {
     title,
-    description: desc,
+    description,
     alternates: { canonical: url },
     robots: hidden ? { index: false, follow: true } : { index: true, follow: true, 'max-image-preview': 'large' },
-    openGraph: { type: 'website', siteName: SITE.brand, title, description: desc, url, locale: 'en_IN',
+    openGraph: { type: 'website', siteName: SITE.brand, title, description, url, locale: 'en_IN',
       images: [SITE.base + '/assets/img/og.png'] },
     twitter: { card: 'summary_large_image' },
   };

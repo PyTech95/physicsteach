@@ -10,7 +10,7 @@ import { ALMA, AREA_INDEX, BASE_CITY, BOARD_IDS, BOARD_OPTIONS, BRAND, CH_BY_CLA
   GY, MIXED, MORE_FAQS, N_CITIES, PHONE, PRACTICE, SINCE, SITE, T, TF, TIPS } from '@/lib/data';
 import { FEES_FAQ, ONLINE_FAQS, ORDER_LINE, PLAN_TAIL, bestFaq, demoFaq, homeTuitionFaq } from '@/lib/faqs';
 import { acPath, areaCourses, areaPath, ccPath, chapterPath, cityFull, cityPath, onlineCityPath } from '@/lib/paths';
-import { pick } from '@/lib/pick';
+import { pick, pickFit } from '@/lib/pick';
 import { crumbSchema, faqSchema, pageMeta, serviceSchema } from '@/lib/seo';
 import { joinAnd, rotate, tc, ttl, upperFirst } from '@/lib/util';
 import { Syllabus } from './CoursePages';
@@ -61,7 +61,7 @@ function zoneSentence(zone, area) {
 
 // ================================================================== all cities
 export const citiesHubMeta = () => pageMeta({
-  path: HUB, tier: 'city', title: `Physics Teacher Near Me: Online Classes in ${N_CITIES} Cities | ${BRAND}`,
+  path: HUB, tier: 'city', title: ttl(`Physics Teacher Near Me: Online Classes in ${N_CITIES} Cities`, [' | ' + BRAND]),
   desc: `Find live online physics classes with ${T} (${TF}) for your city: ${FIRST_CITIES}. Classes 9 to 12, IIT-JEE and NEET.`,
 });
 
@@ -153,7 +153,7 @@ function cityCourseText(city, cs) {
     lede: pick(path, [
       `${T} (${TF}) teaches ${kw} physics in live online classes that students anywhere in ${name} can join from home. He is an ${ALMA} graduate and has taught physics since ${SINCE}.`,
       `Live online ${kw} physics classes for students in ${name}, taught by ${T} (${TF}) of ${ALMA}, who has taught physics since ${SINCE}.`]),
-    desc: pick(path + 'd', [
+    desc: pickFit(path + 'd', [
       `Live online ${kw} physics classes for students in ${name} with ${T} (${TF}), ${ALMA} graduate teaching since ${SINCE}. Book a demo class.`,
       `Looking for a ${kw} physics teacher in ${name}? ${T} (${TF}) of ${ALMA} teaches live online: concept first, then numericals and doubts.`]),
   };
@@ -162,7 +162,7 @@ function cityCourseText(city, cs) {
 export const cityCourseMeta = (city, cs) => {
   const t = cityCourseText(city, cs);
   return pageMeta({ path: t.path, tier: 'city-course', desc: t.desc,
-    title: ttl(`${tc(t.label)} Physics Teacher in ${city.name}`, [' | ' + T, ' – ' + BRAND]) });
+    title: ttl([`${tc(t.label)} Physics Teacher in ${city.name}`, `${tc(t.label)} Physics in ${city.name}`], [' | ' + T, ' – ' + BRAND]) });
 };
 
 export function CityCoursePage({ city, cs }) {
@@ -222,7 +222,7 @@ function areaText(city, area) {
       `Live online physics classes for students in ${place}, taught by ${T} (${TF}). He graduated from ${ALMA} in ${GY} and has taught physics since ${SINCE}.`,
       `${T} (${TF}) takes live online physics classes that students in ${place} can join from home, from Class 9 up to IIT-JEE and NEET. He is an ${ALMA} graduate and has taught since ${SINCE}.`,
       `Students in ${place} can study physics with ${T}, an ${ALMA} graduate who has taught since ${SINCE}. Classes are live and online, for Classes 9 to 12, IIT-JEE and NEET.`]),
-    desc: pick(path + 'd', [
+    desc: pickFit(path + 'd', [
       `Live online physics classes for students in ${place} with ${T} (${TF}) of ${ALMA}. Classes 9 to 12, IIT-JEE and NEET.`,
       `Physics teacher for ${place}: ${T} (${TF}) of ${ALMA} teaches live online for Classes 9 to 12, IIT-JEE, NEET and ${city.cet.name}. Book a demo class.`,
       `Looking for a physics teacher in ${place}? ${T} (${TF}) teaches live online, concept first, then numericals and doubts. Call ${PHONE}.`]),
@@ -283,7 +283,7 @@ function areaCourseText(city, area, cs) {
       `${T} (${TF}) teaches ${kw} physics in live online classes that students in ${area} join from home. He graduated from ${ALMA} in ${GY} and has taught physics since ${SINCE}.`,
       `Students in ${place} can study ${kw} physics with ${T}, an ${ALMA} graduate who has taught the subject since ${SINCE}. Every class is live and online.`,
       `Live online ${kw} physics classes for students in ${place}, taught by ${T} (${TF}) of ${ALMA}, who has taught physics since ${SINCE}.`]),
-    desc: pick(path + 'd', [
+    desc: pickFit(path + 'd', [
       `Live online ${kw} physics classes for students in ${place} with ${T} (${TF}) of ${ALMA}, teaching since ${SINCE}. Book a demo class.`,
       `${upperFirst(kw)} physics for students in ${place}: live online classes with ${T}, an ${ALMA} graduate with ${SITE.years} years of teaching. Call ${PHONE}.`,
       `Looking for a ${kw} physics teacher in ${place}? ${T} (${TF}) teaches live online: concept first, then numericals and doubts. Book a demo.`]),
@@ -292,7 +292,7 @@ function areaCourseText(city, area, cs) {
 
 export const areaCourseMeta = (city, area, cs) => {
   const t = areaCourseText(city, area, cs);
-  return pageMeta({ path: t.path, tier: 'locality-course', desc: t.desc, title: ttl(`${tc(t.label)} Physics Teacher in ${t.place}`, [' | ' + T]) });
+  return pageMeta({ path: t.path, tier: 'locality-course', desc: t.desc, title: ttl([`${tc(t.label)} Physics Teacher in ${t.place}`, `${tc(t.label)} Physics in ${t.place}`, `${tc(t.label)} Physics, ${t.place}`], [' | ' + T]) });
 };
 
 /** A different chapter on each area's page, pulled from the notes. */

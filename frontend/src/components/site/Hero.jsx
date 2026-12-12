@@ -20,7 +20,8 @@ function Guide({ alt = '' }) {
   if (SITE.hero_photo) {
     return <img className="guide" src={'/assets/' + SITE.hero_photo} alt={alt || `${T} at the blackboard`} width="400" height="940" />;
   }
-  return <img className="guide" src="/assets/img/teacher.svg" alt={alt} width="200" height="470" />;
+  return <img className="guide" src="/assets/img/teacher.svg"
+    alt={alt || 'Illustration of a physics teacher explaining a problem at the blackboard'} width="200" height="470" />;
 }
 
 /** One worked problem written in chalk. The drawing is trusted SVG kept with the problem in the database. */

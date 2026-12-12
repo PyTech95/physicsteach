@@ -8,6 +8,7 @@ import { cName } from '@/lib/courses';
 import { BASE_CITY, BRAND, CITIES, COURSE_ORDER, GA_ID, GENERAL_FAQS, PHONE, POSTS, SITE, T, TEL, TF, WA } from '@/lib/data';
 import { cityPath, coursePath, notesClassPath, onlineCityPath } from '@/lib/paths';
 import { crumbSchema, faqSchema, orgSchema, pageMeta } from '@/lib/seo';
+import { ttl } from '@/lib/util';
 
 const HOME = [['Home', '/']];
 const MailLink = () => <a href={'mailto:' + SITE.email}>{SITE.email}</a>;
@@ -58,7 +59,7 @@ export function ContactPage() {
 
 // ------------------------------------------------------------------ questions and answers
 export const faqMeta = () => pageMeta({
-  path: '/faq/', title: `Questions About ${T}'s Online Physics Classes | ${BRAND}`,
+  path: '/faq/', title: ttl(`FAQ: ${T}'s Online Physics Classes`, [' | ' + BRAND]),
   desc: `Answers about ${T}'s live online physics classes: who teaches, which classes and exams, fees, demo classes and progress reports.`,
 });
 
@@ -75,7 +76,7 @@ export function FaqPage() {
 
 // ------------------------------------------------------------------ privacy
 export const privacyMeta = () => pageMeta({
-  path: '/privacy/', title: `Privacy | ${BRAND}`, desc: `What the ${BRAND} website collects and how the details you send are used.`,
+  path: '/privacy/', title: `Privacy Policy | ${BRAND}`, desc: `What the ${BRAND} website collects and how the details you send are used.`,
 });
 
 export function PrivacyPage() {
@@ -112,7 +113,7 @@ export function PrivacyPage() {
 
 // ------------------------------------------------------------------ terms
 export const termsMeta = () => pageMeta({
-  path: '/terms/', title: `Terms of Use | ${BRAND}`, desc: `Terms for using the ${BRAND} website and its free physics notes.`,
+  path: '/terms/', title: `Terms of Use | ${BRAND}`, desc: `Terms for using the ${BRAND} website, its free physics notes and the demo class request form.`,
 });
 
 export function TermsPage() {
@@ -140,7 +141,7 @@ export function TermsPage() {
 
 // ------------------------------------------------------------------ sitemap (the page for people; the XML ones are made after the build)
 export const sitemapMeta = () => pageMeta({
-  path: '/sitemap/', title: `Sitemap | ${BRAND}`, desc: `All main sections of ${BRAND}: courses, chapter notes and city pages.`,
+  path: '/sitemap/', title: `Sitemap: Courses, Notes and City Pages | ${BRAND}`, desc: `All main sections of ${BRAND}: courses, chapter notes and city pages.`,
 });
 
 export function SitemapPage() {

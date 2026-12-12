@@ -11,14 +11,24 @@ export function tc(label) {
     .join(' ');
 }
 
-/** Page title: add each suffix only while the title stays a sensible length. */
-export function ttl(main, suffixes = [], limit = 66) {
-  let out = main;
+/** Page title. `main` may be a list of wordings, longest first: the first one that fits is used.
+ *  Each suffix is added only while the title stays within the limit (60 characters, about what Google shows). */
+export function ttl(main, suffixes = [], limit = 60) {
+  const options = Array.isArray(main) ? main : [main];
+  let out = options.find((o) => o.length <= limit) || options[options.length - 1];
   for (const sfx of suffixes) {
     if (out.length + sfx.length > limit) break;
     out += sfx;
   }
   return out;
+}
+
+/** Meta description within the length Google shows: whole sentences are dropped from the end until it fits.
+ *  An initial such as the "S." in a name is not treated as the end of a sentence. */
+export function fitDesc(text, limit = 160) {
+  const parts = String(text || '').trim().split(/(?<=[.?!])(?<!\b[A-Z]\.)\s+/);
+  while (parts.length > 1 && parts.join(' ').length > limit) parts.pop();
+  return parts.join(' ');
 }
 
 export function joinAnd(items) {

@@ -15,7 +15,7 @@ const HOME = [['Home', '/']];
 
 export const aboutMeta = () => pageMeta({
   path: PATH,
-  title: ttl(`About ${T} (${TF}), Physics Teacher from ${ALMA}`, [' | ' + BRAND]),
+  title: ttl([`About ${T} (${TF}), Physics Teacher from ${ALMA}`, `About ${T} (${TF}), Physics Teacher, ${ALMA}`, `About ${T} (${TF}), Physics Teacher`], [' | ' + BRAND]),
   desc: `${T} (${TF}) graduated from ${ALMA} in ${GY} and has taught physics since ${SINCE}, including IIT-JEE and NEET. He now teaches live online.`,
 });
 

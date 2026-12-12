@@ -16,8 +16,8 @@ const HOME = [['Home', '/']];
 
 export const onlineMeta = () => pageMeta({
   path: PATH,
-  title: ttl(`Online Physics Classes, Live with ${T} for 9–12, JEE & NEET`, [' | ' + BRAND]),
-  desc: `Live online physics classes with ${T} (${TF}) of ${ALMA} for Classes 9 to 12, IIT-JEE and NEET. Join from any city, ask doubts in class, get regular tests. Book a demo.`,
+  title: ttl([`Live Online Physics Classes with ${T}: 9–12, JEE & NEET`, 'Live Online Physics Classes: 9–12, JEE & NEET'], [' | ' + BRAND]),
+  desc: `Live online physics classes with ${T} (${TF}) of ${ALMA} for Classes 9 to 12, IIT-JEE and NEET. Join from any city and ask doubts in class. Book a demo.`,
 });
 
 export default function OnlinePage() {

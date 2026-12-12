@@ -47,6 +47,27 @@ def seed_if_empty():
     return None
 
 
+# Wording whose default was changed after the site went live: {key: [earlier defaults]}.
+OLD_TEXT_DEFAULTS = {
+    "home_title": ["{brand}: Online Physics Classes with {teacher} for IIT-JEE, NEET, 9–12"],
+    "home_desc": ["Live online physics classes with {teacher} ({teacher_full}), {alma} graduate teaching since {since}. "
+                  "Classes 9 to 12, IIT-JEE, NEET and board exams. Book a demo class."],
+}
+
+
+def refresh_text_defaults():
+    """Move wording that is still an earlier default to the current default.
+    Anything the admin has rewritten no longer equals an old default, so it is left alone."""
+    db = get_db()
+    doc = db.settings.find_one({"_id": "site"}) or {}
+    stored, current = doc.get("text") or {}, load("settings")["text"]
+    changes = {"text." + key: current[key] for key, olds in OLD_TEXT_DEFAULTS.items()
+               if stored.get(key) in olds and current.get(key) and current[key] != stored[key]}
+    if changes:
+        db.settings.update_one({"_id": "site"}, {"$set": changes})
+    return len(changes)
+
+
 def seed_posts_once():
     """Add the starter blog posts one time only. After that the posts belong to the admin:
     editing or deleting them is never undone by a restart or by putting the original content back."""

@@ -20,7 +20,7 @@ export default function DemoBox({ area = '', course = '', heading, sub }) {
           <DemoForm whatsapp={SITE.whatsapp} phone={PHONE} tel={TEL} options={options} course={course} area={area} fine={fine} />
         </div>
         <aside className="book__side">
-          <img src="/assets/img/avatar-student.svg" alt="" width="88" height="88" loading="lazy" />
+          <img src="/assets/img/avatar-student.svg" alt="Illustration of a student" width="88" height="88" loading="lazy" />
           <h3>What happens in a demo class</h3>
           <ol>
             <li>You join from home on a phone or laptop.</li>
